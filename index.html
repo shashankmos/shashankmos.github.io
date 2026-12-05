@@ -214,6 +214,18 @@ section{padding:88px 0}
 .case-tabs a{font-size:.85rem;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
 .case-tabs a:hover{border-color:var(--brand);color:var(--ink)}
 
+
+/* ---------- more work ---------- */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media (max-width:960px){.more{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.more{grid-template-columns:1fr}}
+.more .card{padding:22px}
+.more h3{font-size:1rem;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.more ul{list-style:none;display:grid;gap:9px}
+.more li{font-size:.9rem;color:var(--muted);padding-left:14px;position:relative}
+.more li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.more li b{color:var(--ink);font-weight:600}
+
 /* ---------- debugging log ---------- */
 .bugs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
 @media (max-width:960px){.bugs{grid-template-columns:repeat(2,1fr)}}
@@ -304,6 +316,7 @@ dialog .x{position:absolute;top:14px;right:14px}
       <li><a href="#own">What I own</a></li>
       <li><a href="#architecture">Architecture</a></li>
       <li><a href="#cases">Case studies</a></li>
+      <li><a href="#more">More work</a></li>
       <li><a href="#debugging">Debugging</a></li>
       <li><a href="#decisions">Decisions</a></li>
       <li><a href="#tools">Internal tools</a></li>
@@ -359,10 +372,10 @@ dialog .x{position:absolute;top:14px;right:14px}
       <p class="lead">I work across the whole feature: what the customer needs, how the data is stored, what the API returns, and how the app shows it.</p>
     </div>
     <div class="caps">
-      <article class="card cap rv"><div class="ic">🧭</div><h3>System architecture</h3><p>Plan how the Android app, the Node.js API, MongoDB and third-party services (payments, SIM connectivity, push notifications) work together for a feature.</p><div class="ev">→ Architecture · Case studies</div></article>
+      <article class="card cap rv"><div class="ic">🧭</div><h3>System architecture</h3><p>Plan how the Android app, the Node.js API, MongoDB and third-party services (SIM connectivity, push notifications, messaging) work together for a feature.</p><div class="ev">→ Architecture · Case studies</div></article>
       <article class="card cap rv"><div class="ic">🗄️</div><h3>Database design</h3><p>Design MongoDB data models for real product needs: transaction ledgers, status lifecycles, audit logs, and configuration stored as data instead of code.</p><div class="ev">→ Case studies 1, 2 &amp; 4</div></article>
       <article class="card cap rv"><div class="ic">🔌</div><h3>API design</h3><p>Define clear request and response contracts: validation, meaningful error codes, pagination, status polling, and backward compatibility for older app versions.</p><div class="ev">→ Case studies 1–4</div></article>
-      <article class="card cap rv"><div class="ic">📱</div><h3>Android development</h3><p>Kotlin and Java with MVVM, repository layers, Hilt, Coroutines and Flow. Google Maps, payments, deep links, in-app updates, and a phased move from XML to Jetpack Compose.</p><div class="ev">→ TrackX GPS · 50K+ installs</div></article>
+      <article class="card cap rv"><div class="ic">📱</div><h3>Android development</h3><p>Kotlin and Java with MVVM, repository layers, Hilt, Coroutines and Flow. Google Maps, deep links, in-app updates, and a phased move from XML to Jetpack Compose.</p><div class="ev">→ TrackX GPS · 50K+ installs</div></article>
       <article class="card cap rv"><div class="ic">🧩</div><h3>Requirements → solutions</h3><p>Turned customer complaints and team workflows into products: guided GPS troubleshooting, TrackX Scanner for dispatch and DroidDialer for renewal calls.</p><div class="ev">→ Internal tools · Case study 3</div></article>
       <article class="card cap rv"><div class="ic">🔍</div><h3>Problem solving</h3><p>Root-caused ANRs, race conditions, timezone bugs and threading issues, and fixed each one at the right layer: app, API or database.</p><div class="ev">→ Debugging log</div></article>
     </div>
@@ -387,7 +400,7 @@ dialog .x{position:absolute;top:14px;right:14px}
       <div class="link" aria-hidden="true"></div>
       <div class="col">
         <h4>Node.js REST API</h4>
-        <div class="node mine"><div>Renewals &amp; checkout</div></div>
+        <div class="node mine"><div>Renewals &amp; deep links</div></div>
         <div class="node mine"><div>Wallet &amp; rewards</div></div>
         <div class="node mine"><div>SIM lifecycle</div></div>
         <div class="node mine"><div>Remote commands &amp; diagnostics</div></div>
@@ -424,7 +437,7 @@ dialog .x{position:absolute;top:14px;right:14px}
       <p class="lead">Each one follows the problem through the data model, the API, the Android screen and the decisions behind them. Described at a high level; no company code or internal details.</p>
     </div>
     <nav class="case-tabs" aria-label="Case studies">
-      <a href="#cs-renewal">1 · Renewal &amp; checkout</a>
+      <a href="#cs-renewal">1 · Renewals</a>
       <a href="#cs-sim">2 · SIM lifecycle</a>
       <a href="#cs-engine">3 · Remote commands</a>
       <a href="#cs-wallet">4 · Wallet &amp; rewards</a>
@@ -433,26 +446,26 @@ dialog .x{position:absolute;top:14px;right:14px}
     <!-- 1 -->
     <article class="card case rv" id="cs-renewal">
       <div class="case-head">
-        <div><span class="eyebrow">Case study 1</span><h3>Making renewal effortless</h3><p class="sub">Deep-link renewals and one checkout for every purchase</p></div>
+        <div><span class="eyebrow">Case study 1</span><h3>Bringing customers back to renew</h3><p class="sub">Deep-link renewals, a version-aware API and reminders</p></div>
         <div class="layers"><span class="tag db">MongoDB</span><span class="tag api">API</span><span class="tag app">Android</span><span class="tag cron">Scheduled job</span></div>
       </div>
       <div class="case-grid">
         <div>
-          <div class="block"><h4>Problem</h4><p>Customers with an expired plan had no quick way back, and changing what was on sale meant shipping a new app release.</p></div>
+          <div class="block"><h4>Problem</h4><p>Customers whose plan had expired had no quick way back into the right screen, and changing plan details meant shipping a new app release.</p></div>
           <div class="block"><h4>What I built</h4><ul>
             <li><b>Data:</b> moved product and plan configuration out of code into MongoDB, so the catalogue can change without a release.</li>
             <li><b>API:</b> a renewal endpoint that returns the customer's eligible vehicles and plans, and asks older app versions to update first.</li>
-            <li><b>Android:</b> a verified App Link opens the renewal screen straight from a message. One checkout screen handles every purchase type, including paying partly or fully from the wallet.</li>
+            <li><b>Android:</b> a verified Android App Link opens the renewal screen straight from a message and shows the customer's expired vehicles and plans (MVVM: Activity, ViewModel, repository, Retrofit).</li>
             <li><b>Job:</b> scheduled renewal reminders, one per customer covering all their vehicles.</li>
           </ul></div>
           <div class="block"><h4>Decisions</h4><ul>
             <li><b>Configuration as data:</b> the business can update offers without waiting for an app release.</li>
-            <li><b>Renewing early never loses days:</b> new validity is added on top of the remaining validity.</li>
+            <li><b>Version check in the API:</b> older app versions are asked to update first, so they never open a screen they can't handle.</li>
           </ul></div>
         </div>
         <div>
           <ol class="flow" aria-label="Renewal flow">
-            <li>Reminder</li><li class="arr">→</li><li>Deep link</li><li class="arr">→</li><li>Renewal screen</li><li class="arr">→</li><li>Checkout</li><li class="arr">→</li><li>Payment</li><li class="arr">→</li><li>Webhook</li><li class="arr">→</li><li class="end">Plan extended</li>
+            <li>Reminder</li><li class="arr">→</li><li>Deep link</li><li class="arr">→</li><li>App opens renewal screen</li><li class="arr">→</li><li>Expired vehicles &amp; plans</li><li class="arr">→</li><li class="end">Customer renews</li>
           </ol>
           <div class="shot"><img src="assets/screens/my-vehicles.webp" alt="TrackX vehicle list showing plan days remaining" loading="lazy" width="540" height="960"></div>
         </div>
@@ -532,7 +545,7 @@ updateOne(
           <div class="block"><h4>What I built</h4><ul>
             <li><b>Data:</b> a transaction ledger kept next to the account balance. The balance is quick to read; the ledger powers the history screen.</li>
             <li><b>API:</b> streaks and rewards calculated at login; paginated, filterable transaction history; a leaderboard with the user's own rank.</li>
-            <li><b>Android:</b> wallet, add-money, streak and reward screens. When the wallet covers part of a purchase, only the remainder goes through the payment gateway.</li>
+            <li><b>Android:</b> wallet balance and history, streak, leaderboard and daily reward screens.</li>
           </ul></div>
           <div class="block"><h4>Problems I solved</h4><ul>
             <li><b>Concurrent requests:</b> two requests at app start could both apply the same reward. I replaced read-modify-write with one atomic conditional update.</li>
@@ -556,6 +569,48 @@ users.findOneAndUpdate(
   </div>
 </section>
 
+<!-- ================= MORE WORK ================= -->
+<section id="more">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">More of my work</span>
+      <h2>Other features I built and shipped</h2>
+      <p class="lead">The case studies go deep on four features. These are the other features and improvements I delivered.</p>
+    </div>
+    <div class="more">
+      <article class="card rv"><h3>📱 Android features</h3><ul>
+        <li><b>Engine cut-off screen</b> rebuilt in Jetpack Compose with live status</li>
+        <li><b>Live tracking, vehicle list and licence screens</b> moved to MVVM</li>
+        <li><b>SIM management</b> with data, domain and UI layers</li>
+        <li><b>Archive and restore vehicles</b>, built in Compose</li>
+        <li><b>Traffic fine (challan) search</b> using MVVM</li>
+        <li><b>Daily offers</b> and <b>free GPS installation booking</b></li>
+        <li><b>Streaks, trip sharing</b> and a <b>daily login reward</b> dialog</li>
+        <li><b>Add vehicle by QR code:</b> licence dates and a live countdown</li>
+        <li><b>Play in-app updates</b> (flexible flow)</li>
+      </ul></article>
+      <article class="card rv"><h3>⚙️ Backend &amp; APIs</h3><ul>
+        <li><b>Legacy PHP APIs ported to Node.js</b>, and the app moved over to them</li>
+        <li><b>Login and splash APIs merged</b> into one faster call with parallel queries</li>
+        <li><b>Trip report analytics:</b> idle time, harsh braking and acceleration, overspeed and fuel cost</li>
+        <li><b>Add-vehicle-by-QR API</b> with duplicate checks and SIM activation</li>
+        <li><b>Archive and restore APIs</b> that keep live vehicle queries clean</li>
+        <li><b>Geofence creation API</b></li>
+        <li><b>Paginated wallet history</b> and a <b>streak leaderboard</b></li>
+        <li><b>Batched notification campaigns</b> with success and failure counts</li>
+      </ul></article>
+      <article class="card rv"><h3>🚀 Quality &amp; performance</h3><ul>
+        <li><b>XML to Jetpack Compose</b> migration, phases 1–2 (alerts, licence, order history, SIM, store and more)</li>
+        <li><b>Dashboard ported from Java to Kotlin</b>, together with a teammate</li>
+        <li><b>ANR fix</b> for map screens and a <b>faster cold start</b></li>
+        <li><b>Crash fixes</b> from crash reports: Android 13 API changes, background geocoding</li>
+        <li><b>Smaller APK:</b> compressed images and removed unused screens and resources</li>
+        <li><b>Live-tracking polling</b> made stable: one HTTP client, safe handling of server errors</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
 <!-- ================= DEBUGGING ================= -->
 <section id="debugging">
   <div class="wrap">
@@ -573,10 +628,10 @@ users.findOneAndUpdate(
         <div class="row s"><b>Symptom</b><span>The app took too long to open.</span></div>
         <div class="row r"><b>Cause</b><span>Heavy SDK setup ran synchronously when the app started.</span></div>
         <div class="row f"><b>Fix</b><span>Moved the setup off the main thread and added shared image caching.</span></div></article>
-      <article class="card bug rv"><div class="where"><span class="tag api">API</span><span class="tag db">MongoDB</span></div><h3>Fault-tolerant payment webhook</h3>
-        <div class="row s"><b>Risk</b><span>A failure in one follow-up step could stop the rest of the webhook.</span></div>
-        <div class="row r"><b>Cause</b><span>Non-critical steps weren't isolated from recording the purchase.</span></div>
-        <div class="row f"><b>Fix</b><span>Isolated each step, logged its errors, and added a test that the purchase is always recorded.</span></div></article>
+      <article class="card bug rv"><div class="where"><span class="tag api">API</span><span class="tag db">MongoDB</span></div><h3>Adding a vehicle failed</h3>
+        <div class="row s"><b>Symptom</b><span>New vehicles got an invalid or already-used ID.</span></div>
+        <div class="row r"><b>Cause</b><span>After a MongoDB driver upgrade, the ID counter's value was read from the wrong field of the result.</span></div>
+        <div class="row f"><b>Fix</b><span>Read the correct field, and check the ID is free before using it, with a retry.</span></div></article>
       <article class="card bug rv"><div class="where"><span class="tag db">MongoDB</span><span class="tag api">API</span></div><h3>Race condition on rewards</h3>
         <div class="row s"><b>Symptom</b><span>Concurrent requests could apply the same update twice.</span></div>
         <div class="row r"><b>Cause</b><span>A read-modify-write race.</span></div>
@@ -681,7 +736,7 @@ users.findOneAndUpdate(
       <article class="card job rv">
         <div class="top"><div><h3>Android Developer</h3><div class="org">Ecross Technologies Pvt. Ltd. (TrackX) · Bengaluru</div></div><span class="when">Aug 2023 – Present</span></div>
         <ul>
-          <li>Core developer of TrackX GPS (50K+ installs, 4.2★): live tracking, remote engine cut-off, geofence and ignition alerts, payments, renewals and subscriptions.</li>
+          <li>Core developer of TrackX GPS (50K+ installs, 4.2★): live tracking, remote engine cut-off, geofence and ignition alerts, renewals, SIM management, wallet and rewards.</li>
           <li>Own features end to end: requirement analysis, MongoDB schema, Node.js API contract, Android UI, Play Store release and crash monitoring.</li>
           <li>Built SIM lifecycle automation, deep-link renewals, wallet features and reliable remote-command status, end to end.</li>
           <li>Migrated legacy PHP APIs to Node.js and moved screens to MVVM and Jetpack Compose in phases.</li>
@@ -692,7 +747,7 @@ users.findOneAndUpdate(
       <article class="card skills rv">
         <div><h4>Android</h4><div class="chips"><span>Kotlin</span><span>Java</span><span>MVVM</span><span>Clean Architecture</span><span>Hilt</span><span>Coroutines</span><span>Flow</span><span>Room</span><span>Jetpack Compose</span><span>Google Maps SDK</span><span>Firebase</span></div></div>
         <div><h4>Backend &amp; data</h4><div class="chips"><span>Node.js</span><span>REST API design</span><span>MongoDB schema design</span><span>Scheduled jobs</span><span>Webhooks</span><span>PHP</span></div></div>
-        <div><h4>Integrations</h4><div class="chips"><span>Payment gateway SDKs</span><span>UPI Autopay</span><span>IoT SIM APIs</span><span>Firebase Cloud Messaging</span><span>Messaging APIs</span></div></div>
+        <div><h4>Integrations</h4><div class="chips"><span>IoT SIM APIs</span><span>Firebase Cloud Messaging</span><span>Messaging APIs</span></div></div>
         <div><h4>Tools</h4><div class="chips"><span>Git</span><span>Gradle</span><span>Android Studio</span><span>Postman</span><span>Play Console</span><span>Crashlytics</span></div></div>
       </article>
     </div>
