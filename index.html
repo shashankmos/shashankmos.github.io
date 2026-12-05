@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shashank M O · Android Developer &amp; Product Engineer</title>
-<meta name="description" content="Shashank M O, Android Developer in Bengaluru. Builds Kotlin and Java apps end to end, from MongoDB schema and Node.js APIs to Android UI. Core developer of TrackX GPS (50K+ installs, 4.2★).">
+<title>Shashank M O · Android Developer (Kotlin, Jetpack Compose)</title>
+<meta name="description" content="Shashank M O, Android Developer in Bengaluru. Kotlin, Java, Jetpack Compose, MVVM, Hilt, Coroutines and Flow. Core developer of TrackX GPS (50K+ installs, 4.2★).">
 <meta name="author" content="Shashank M O">
 <link rel="canonical" href="https://shashankmos.github.io/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Shashank M O · Android Developer who builds the whole system">
-<meta property="og:description" content="Kotlin &amp; Java apps, MongoDB schemas and Node.js APIs, end to end. TrackX GPS: 50K+ installs, 4.2★.">
+<meta property="og:title" content="Shashank M O · Android Developer">
+<meta property="og:description" content="Kotlin, Jetpack Compose, MVVM, Hilt, Coroutines. Core developer of TrackX GPS: 50K+ installs, 4.2★.">
 <meta property="og:url" content="https://shashankmos.github.io/">
 <meta property="og:image" content="https://shashankmos.github.io/assets/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,12 +30,11 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN" },
   "worksFor": { "@type": "Organization", "name": "Ecross Technologies Pvt. Ltd. (TrackX)" },
   "alumniOf": "Visvesvaraya Technological University",
-  "knowsAbout": ["Android", "Kotlin", "Java", "MVVM", "Clean Architecture", "Jetpack Compose", "MongoDB schema design", "REST API design", "Node.js", "System architecture"],
+  "knowsAbout": ["Android", "Kotlin", "Java", "Jetpack Compose", "MVVM", "Clean Architecture", "Hilt", "Kotlin Coroutines", "Kotlin Flow", "Room", "Google Maps SDK", "Firebase"],
   "sameAs": ["https://www.linkedin.com/in/shashank-m-o-81487a21a", "https://github.com/shashankmos"]
 }
 </script>
 <script>
-  // Apply a saved theme before paint (storage may be unavailable).
   try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   document.documentElement.classList.add('js');
 </script>
@@ -75,26 +74,26 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-.mono{font-family:var(--mono)}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
 h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin:.35rem 0 .7rem}
-.lead{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.lead{color:var(--muted);font-size:1.05rem;max-width:66ch}
 section{padding:88px 0}
 .alt{background:var(--bg-2);border-block:1px solid var(--line)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+code{font-family:var(--mono);font-size:.84em}
 
-/* ---------- nav ---------- */
+/* nav */
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
 .logo b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),#C26CF6);color:#fff;font-size:.82rem}
-.links{display:flex;gap:20px;list-style:none;font-size:.88rem;white-space:nowrap;font-weight:600;color:var(--muted)}
+.links{display:flex;gap:20px;list-style:none;font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .links a{position:relative;padding:6px 0}
 .links a:hover,.links a.on{color:var(--ink)}
 .links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--gold)}
 .actions{display:flex;gap:8px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:.93rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .2s,border-color .2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:.93rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,border-color .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .btn-primary{background:var(--brand);color:var(--brand-ink)}
 .btn-ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
@@ -112,7 +111,7 @@ section{padding:88px 0}
 }
 @media (max-width:560px){.actions .btn-gold{display:none}.logo span{display:none}}
 
-/* ---------- hero ---------- */
+/* hero */
 .hero{padding:64px 0 56px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-160px -10% auto;height:640px;z-index:-1;
   background:radial-gradient(520px 300px at 80% 30%,color-mix(in srgb,var(--brand) 26%,transparent),transparent 70%),radial-gradient(420px 260px at 8% 10%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 70%)}
@@ -126,156 +125,135 @@ section{padding:88px 0}
 .hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem);font-weight:800;margin-bottom:18px}
 .hero h1 em{font-style:normal;background:linear-gradient(110deg,var(--brand),#C26CF6 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{font-size:1.1rem}
+.stackline{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.stackline span{font-family:var(--mono);font-size:.74rem;padding:5px 9px;border-radius:7px;border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line));color:var(--brand-2);background:color-mix(in srgb,var(--brand) 8%,transparent)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
 .proof{display:grid;grid-template-columns:repeat(4,auto);gap:10px 26px;justify-content:start}
 .proof div{border-left:2px solid var(--line);padding-left:12px}
 .proof b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
 .proof span{font-size:.78rem;color:var(--muted)}
 @media (max-width:640px){.proof{grid-template-columns:repeat(2,1fr)}}
-
-/* hero visual: the phone on top of the layers it depends on */
 .stack{position:relative;display:grid;place-items:center;min-height:520px}
 .phone{position:relative;z-index:3;width:min(270px,62vw);border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px var(--line)}
 .layer{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.82rem;font-weight:700;white-space:nowrap}
-.layer i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.95rem;flex:none}
+.layer i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.95rem;flex:none;background:var(--panel-2)}
 .layer small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
-.l1{top:9%;left:0}.l1 i{background:color-mix(in srgb,var(--green) 18%,transparent)}
-.l2{top:43%;right:-2%}.l2 i{background:color-mix(in srgb,var(--brand) 20%,transparent)}
-.l3{bottom:9%;left:2%}.l3 i{background:color-mix(in srgb,var(--gold) 20%,transparent)}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.stack{min-height:0;padding:10px 0 20px}.layer{position:static;margin-top:10px}.stack{display:flex;flex-direction:column;align-items:center}}
+.l1{top:9%;left:0}.l2{top:43%;right:-2%}.l3{bottom:9%;left:2%}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.stack{min-height:0;padding:10px 0 20px;display:flex;flex-direction:column;align-items:center}.layer{position:static;margin-top:10px}}
 
-/* ---------- capabilities ---------- */
-.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-.cap{padding:24px}
-.cap .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);font-size:1.2rem}
-.cap h3{font-size:1.08rem;margin:14px 0 8px}
-.cap p{color:var(--muted);font-size:.93rem}
-.cap .ev{margin-top:12px;font-family:var(--mono);font-size:.72rem;color:var(--brand-2)}
-@media (max-width:960px){.caps{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.caps{grid-template-columns:1fr}}
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.tag{font-family:var(--mono);font-size:.68rem;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);white-space:nowrap}
+.tag.k{color:var(--brand-2);border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.tag.g{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.tag.b{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.tag.y{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
 
-/* ---------- architecture diagram (HTML so it reflows on phones) ---------- */
-.arch{display:grid;grid-template-columns:1fr 34px 1.15fr 34px 1.15fr 34px 1fr;align-items:stretch;margin-top:34px}
-.col{padding:18px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)}
-.col h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:500}
-.node{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;margin-bottom:8px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);font-size:.84rem;font-weight:600}
-.node:last-child{margin-bottom:0}
-.node small{display:block;font-weight:500;color:var(--muted);font-size:.7rem}
-.node.mine{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
-.node.mine::after{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.node code{font-family:var(--mono);font-size:.76rem}
-.link{display:grid;place-items:center;color:var(--dim);font-size:1.1rem}
-.link::before{content:"⇄"}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:.84rem;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.legend span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.jobs{margin-top:14px;padding:14px 18px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:.88rem}
-.jobs b{color:var(--ink)}
-@media (max-width:1020px){
-  .arch{grid-template-columns:1fr}
-  .link{height:30px}
-  .link::before{content:"⇅"}
-}
+/* features */
+.feat-top{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media (max-width:960px){.feat-top{grid-template-columns:1fr}}
+.ft{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px;align-items:start}
+.ft img{border-radius:12px;border:1px solid var(--line);aspect-ratio:9/16;object-fit:cover;width:120px}
+.ft h3{font-size:1.05rem;margin-bottom:6px}
+.ft p{color:var(--muted);font-size:.88rem;margin-bottom:10px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media (max-width:960px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.feats{grid-template-columns:1fr}.ft{grid-template-columns:96px 1fr}.ft img{width:96px}}
+.f{padding:20px;display:flex;flex-direction:column;gap:8px}
+.f h3{font-size:1rem}
+.f p{color:var(--muted);font-size:.88rem;flex:1}
 
-/* ---------- case studies ---------- */
-.case{padding:30px;margin-top:26px}
-.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:start}
-.case h3{font-size:clamp(1.35rem,2.6vw,1.75rem);margin:6px 0 4px}
-.case .sub{color:var(--muted)}
-.layers{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-self:start;max-width:100%}
-.tag{font-family:var(--mono);font-size:.7rem;padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);white-space:nowrap}
-.tag.db{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
-.tag.api{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
-.tag.app{color:var(--brand-2);border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
-.tag.cron{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
-.case-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:22px}
-.case-grid>*,.xp>*,.tools>*{min-width:0}
-@media (max-width:900px){.case-grid{grid-template-columns:1fr}}
-.block{margin-bottom:18px}
-.block h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px}
-.block p,.block li{color:var(--muted);font-size:.94rem}
-.block ul{padding-left:18px;display:grid;gap:6px}
-.block li b{color:var(--ink);font-weight:600}
+/* architecture */
+.arch-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:34px;align-items:start}
+@media (max-width:960px){.arch-wrap{grid-template-columns:1fr}}
+.arch-wrap>*{min-width:0}
+.layers-d{padding:22px;display:grid;gap:10px}
+.lay{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line)}
+.lay b{font-size:.92rem}
+.lay small{display:block;color:var(--muted);font-size:.74rem;font-weight:500}
+.down{text-align:center;color:var(--dim);font-size:.9rem;line-height:1}
+.di{margin-top:6px;padding:12px 16px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--brand) 45%,var(--line));font-size:.86rem;color:var(--muted)}
+.di b{color:var(--brand-2)}
+@media (max-width:560px){.lay{grid-template-columns:1fr;gap:8px}}
 .code{font-family:var(--mono);font-size:.76rem;line-height:1.65;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;color:var(--muted);margin-bottom:12px;white-space:pre}
 .code .k{color:var(--brand-2)}.code .s{color:var(--green)}.code .c{color:var(--dim)}.code .h{color:var(--gold)}
-.flow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
-.flow li{font-size:.78rem;font-weight:600;padding:7px 10px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line)}
-.flow li.arr{padding:0;border:0;background:none;color:var(--dim)}
-.flow li.end{border-color:color-mix(in srgb,var(--green) 50%,var(--line));color:var(--green)}
-.states{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
-.st{padding:8px 11px;border-radius:9px;font-family:var(--mono);font-size:.74rem;border:1px solid var(--line);background:var(--panel-2);text-align:center}
-.st small{display:block;color:var(--dim);font-size:.62rem}
-.st.a{color:var(--green)}.st.d{color:var(--red)}
-.states .arr{color:var(--dim)}
-.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);max-width:250px;margin:0 auto 12px}
-.out{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.out span{font-size:.82rem;padding:7px 11px;border-radius:9px;background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);font-weight:600}
-.case-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.snip h4{font-size:.86rem;margin:0 0 6px}
+.note{font-size:.76rem;color:var(--dim);margin-top:-4px}
+
+/* deep dives */
+.case{padding:30px;margin-top:22px}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:start}
+.case h3{font-size:clamp(1.3rem,2.5vw,1.65rem);margin:6px 0 4px}
+.case .sub{color:var(--muted)}
+.case-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:20px}
+.case-grid>*{min-width:0}
+@media (max-width:900px){.case-grid{grid-template-columns:1fr}}
+.block{margin-bottom:16px}
+.block h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px}
+.block p,.block li{color:var(--muted);font-size:.93rem}
+.block ul{padding-left:18px;display:grid;gap:6px}
+.block li b{color:var(--ink);font-weight:600}
+.steps-h{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.steps-h li{font-size:.76rem;font-weight:600;padding:7px 10px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line)}
+.steps-h li.arr{padding:0;border:0;background:none;color:var(--dim)}
+.steps-h li.end{border-color:color-mix(in srgb,var(--green) 50%,var(--line));color:var(--green)}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);max-width:240px;margin:0 auto 12px}
+.case-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .case-tabs a{font-size:.85rem;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
 .case-tabs a:hover{border-color:var(--brand);color:var(--ink)}
 
-
-/* ---------- more work ---------- */
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-@media (max-width:960px){.more{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.more{grid-template-columns:1fr}}
-.more .card{padding:22px}
-.more h3{font-size:1rem;margin-bottom:12px;display:flex;gap:8px;align-items:center}
-.more ul{list-style:none;display:grid;gap:9px}
-.more li{font-size:.9rem;color:var(--muted);padding-left:14px;position:relative}
-.more li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
-.more li b{color:var(--ink);font-weight:600}
-
-/* ---------- debugging log ---------- */
+/* performance */
 .bugs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
 @media (max-width:960px){.bugs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.bugs{grid-template-columns:1fr}}
 .bug{padding:22px;display:flex;flex-direction:column;gap:12px}
 .bug h3{font-size:1.02rem}
-.bug .where{display:flex;gap:6px;flex-wrap:wrap}
 .row{display:grid;grid-template-columns:74px 1fr;gap:10px;font-size:.88rem}
 .row b{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
 .row.s b{color:var(--red)}.row.r b{color:var(--gold)}.row.f b{color:var(--green)}
 .row span{color:var(--muted)}
 
-/* ---------- decisions ---------- */
-.adr{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
-@media (max-width:760px){.adr{grid-template-columns:1fr}}
-.dec{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:14px}
-.dec .n{font-family:var(--mono);font-size:.8rem;color:var(--gold);padding-top:3px}
-.dec h3{font-size:1.02rem;margin-bottom:6px}
-.dec p{color:var(--muted);font-size:.92rem}
-.dec .why{margin-top:8px;font-size:.86rem;color:var(--ink)}
-.dec .why::before{content:"Why: ";color:var(--brand-2);font-weight:700}
-
-/* ---------- internal tools ---------- */
+/* internal apps */
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.tools>*{min-width:0}
 @media (max-width:860px){.tools{grid-template-columns:1fr}}
 .tool{padding:26px}
-.tool h3{font-size:1.3rem;margin:8px 0 6px}
+.tool h3{font-size:1.3rem;margin:12px 0 6px}
 .tool p{color:var(--muted);font-size:.94rem}
-.steps{list-style:none;display:grid;gap:8px;margin:18px 0}
+.steps{list-style:none;display:grid;gap:8px;margin:18px 0 0}
 .steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;font-size:.9rem}
 .steps li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;background:var(--panel-2);border:1px solid var(--line)}
 .steps li:last-child span{background:var(--green);color:#0B0B12;border-color:var(--green)}
 .steps small{display:block;color:var(--muted);font-size:.8rem}
 
-/* ---------- gallery ---------- */
+/* beyond android */
+.beyond{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+@media (max-width:960px){.beyond{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.beyond{grid-template-columns:1fr}}
+.by{padding:20px}
+.by h3{font-size:.98rem;margin:10px 0 6px}
+.by p{color:var(--muted);font-size:.87rem}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px;font-size:.84rem;font-weight:600}
+.flowline span{padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.flowline i{font-style:normal;color:var(--dim)}
+
+/* gallery */
 .gallery{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(180px,20vw,220px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 20px;margin:30px -20px 0;scrollbar-width:thin}
 .gallery figure{scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
 .gallery img{aspect-ratio:9/16;width:100%;object-fit:cover}
 .gallery figcaption{padding:9px 12px;font-size:.82rem;font-weight:600}
 .gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 
-/* ---------- experience & skills ---------- */
+/* experience */
 .xp{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:34px}
+.xp>*{min-width:0}
 @media (max-width:900px){.xp{grid-template-columns:1fr}}
-.job{padding:26px}
-.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.job h3{font-size:1.15rem}
-.job .org{color:var(--brand-2);font-weight:600;font-size:.92rem}
-.job .when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
-.job ul{margin-top:14px;padding-left:18px;display:grid;gap:7px;color:var(--muted);font-size:.93rem}
+.jobc{padding:26px}
+.jobc .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.jobc h3{font-size:1.15rem}
+.jobc .org{color:var(--brand-2);font-weight:600;font-size:.92rem}
+.jobc .when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.jobc ul{margin-top:14px;padding-left:18px;display:grid;gap:7px;color:var(--muted);font-size:.93rem}
 .skills{padding:26px;display:grid;gap:16px}
 .skills h4{font-size:.85rem;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -283,8 +261,8 @@ section{padding:88px 0}
 .edu{margin-top:18px;padding:20px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.92rem}
 .edu span{color:var(--muted)}
 
-/* ---------- contact ---------- */
-.contact{padding:56px 28px;text-align:center;border-radius:28px;background:linear-gradient(135deg,#231E5E,#4B3FB8 55%,#7B5CE8);color:#fff;position:relative;overflow:hidden}
+/* contact */
+.contact{padding:56px 28px;text-align:center;border-radius:28px;background:linear-gradient(135deg,#231E5E,#4B3FB8 55%,#7B5CE8);color:#fff}
 .contact h2{color:#fff}
 .contact p{color:#DCD8FF;max-width:56ch;margin:0 auto}
 .contact .cta{justify-content:center}
@@ -292,7 +270,7 @@ section{padding:88px 0}
 .contact .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 footer{padding:30px 20px 44px;text-align:center;color:var(--dim);font-size:.8rem}
 
-/* ---------- recruiter summary dialog ---------- */
+/* dialog */
 dialog{margin:auto;max-width:640px;width:calc(100% - 28px);max-height:calc(100vh - 28px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(5,5,10,.7);backdrop-filter:blur(5px)}
 dialog h2{font-size:1.6rem;margin:.3em 0 .7em}
@@ -301,7 +279,6 @@ dialog .x{position:absolute;top:14px;right:14px}
 .facts b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500}
 .hl{padding-left:18px;display:grid;gap:6px;color:var(--muted);font-size:.92rem}
 
-/* reveal on scroll */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
@@ -313,13 +290,12 @@ dialog .x{position:absolute;top:14px;right:14px}
   <div class="wrap">
     <a href="#top" class="logo"><b>SM</b><span>Shashank M O</span></a>
     <ul class="links" id="links">
-      <li><a href="#own">What I own</a></li>
+      <li><a href="#features">Features</a></li>
       <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#cases">Case studies</a></li>
-      <li><a href="#more">More work</a></li>
-      <li><a href="#debugging">Debugging</a></li>
-      <li><a href="#decisions">Decisions</a></li>
-      <li><a href="#tools">Internal tools</a></li>
+      <li><a href="#deep-dives">Deep dives</a></li>
+      <li><a href="#performance">Performance</a></li>
+      <li><a href="#tools">Internal apps</a></li>
+      <li><a href="#beyond">Beyond Android</a></li>
       <li><a href="#experience">Experience</a></li>
     </ul>
     <div class="actions">
@@ -333,7 +309,7 @@ dialog .x{position:absolute;top:14px;right:14px}
 
 <main id="top">
 
-<!-- ================= HERO ================= -->
+<!-- HERO -->
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -341,367 +317,319 @@ dialog .x{position:absolute;top:14px;right:14px}
         <img src="assets/shashank.webp" alt="Shashank M O" width="52" height="52">
         <div><b>Shashank M O</b>Android Developer · Bengaluru · <span class="avail">Open to roles</span></div>
       </div>
-      <h1>I build Android apps, <em>and the system behind them.</em></h1>
-      <p class="lead">Kotlin and Java developer at TrackX, a GPS vehicle-tracking platform. I take a feature from the customer's problem to the <strong>MongoDB schema</strong>, the <strong>Node.js API</strong> and the <strong>Android screen</strong> that ships to Google Play.</p>
+      <h1>Android developer building <em>apps people rely on every day.</em></h1>
+      <p class="lead">3+ years building <strong>TrackX GPS</strong>, a vehicle-tracking app on Google Play, in <strong>Kotlin and Java</strong>. I build features from screen to API: live maps, remote vehicle control, guided troubleshooting, deep links and in-app updates. I also moved the app to <strong>MVVM</strong> and <strong>Jetpack Compose</strong>.</p>
+      <div class="stackline"><span>Kotlin</span><span>Java</span><span>Jetpack Compose</span><span>MVVM</span><span>Hilt</span><span>Coroutines</span><span>Flow</span><span>Room</span><span>Retrofit</span><span>Google Maps SDK</span><span>Firebase</span></div>
       <div class="cta">
-        <a class="btn btn-primary" href="#cases">See case studies →</a>
-        <a class="btn btn-ghost" href="#architecture">View the architecture</a>
+        <a class="btn btn-primary" href="#features">See my Android work →</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=io.carx.CarX" target="_blank" rel="noopener">TrackX on Google Play ↗</a>
       </div>
       <div class="proof">
         <div><b>50K+</b><span>TrackX installs</span></div>
         <div><b>4.2★</b><span>2.3K Play reviews</span></div>
-        <div><b>3+ yrs</b><span>in production</span></div>
-        <div><b>2</b><span>internal apps built</span></div>
+        <div><b>3+ yrs</b><span>Android in production</span></div>
+        <div><b>2</b><span>internal Android apps</span></div>
       </div>
     </div>
     <div class="stack">
-      <div class="phone"><img src="assets/screens/live-tracking.webp" alt="TrackX live tracking screen on Android" width="540" height="960" fetchpriority="high"></div>
-      <div class="layer l1"><i>📱</i><div>Android UI<small>Kotlin · Java · MVVM</small></div></div>
-      <div class="layer l2"><i>⚙️</i><div>REST API<small>Node.js · request/response design</small></div></div>
-      <div class="layer l3"><i>🗄️</i><div>Data model<small>MongoDB schema design</small></div></div>
+      <div class="phone"><img src="assets/screens/live-tracking.webp" alt="TrackX live tracking screen" width="540" height="960" fetchpriority="high"></div>
+      <div class="layer l1"><i>🧩</i><div>Jetpack Compose<small>phased migration from XML</small></div></div>
+      <div class="layer l2"><i>🏗️</i><div>MVVM + Hilt<small>ViewModel · Repository · StateFlow</small></div></div>
+      <div class="layer l3"><i>⚡</i><div>Coroutines &amp; Flow<small>lifecycle-aware, off the main thread</small></div></div>
     </div>
   </div>
 </header>
 
-<!-- ================= WHAT I OWN ================= -->
-<section id="own" class="alt">
+<!-- FEATURES -->
+<section id="features" class="alt">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">What I own</span>
-      <h2>More than screens and API calls</h2>
-      <p class="lead">I work across the whole feature: what the customer needs, how the data is stored, what the API returns, and how the app shows it.</p>
+      <span class="eyebrow">Android features I built</span>
+      <h2>Features I shipped in the TrackX app</h2>
+      <p class="lead">Each one built in Kotlin or Java, from the screen and ViewModel to the API integration, and released on Google Play.</p>
     </div>
-    <div class="caps">
-      <article class="card cap rv"><div class="ic">🧭</div><h3>System architecture</h3><p>Plan how the Android app, the Node.js API, MongoDB and third-party services (SIM connectivity, push notifications, messaging) work together for a feature.</p><div class="ev">→ Architecture · Case studies</div></article>
-      <article class="card cap rv"><div class="ic">🗄️</div><h3>Database design</h3><p>Design MongoDB data models for real product needs: transaction ledgers, status lifecycles, audit logs, and configuration stored as data instead of code.</p><div class="ev">→ Case studies 1, 2 &amp; 4</div></article>
-      <article class="card cap rv"><div class="ic">🔌</div><h3>API design</h3><p>Define clear request and response contracts: validation, meaningful error codes, pagination, status polling, and backward compatibility for older app versions.</p><div class="ev">→ Case studies 1–4</div></article>
-      <article class="card cap rv"><div class="ic">📱</div><h3>Android development</h3><p>Kotlin and Java with MVVM, repository layers, Hilt, Coroutines and Flow. Google Maps, deep links, in-app updates, and a phased move from XML to Jetpack Compose.</p><div class="ev">→ TrackX GPS · 50K+ installs</div></article>
-      <article class="card cap rv"><div class="ic">🧩</div><h3>Requirements → solutions</h3><p>Turned customer complaints and team workflows into products: guided GPS troubleshooting, TrackX Scanner for dispatch and DroidDialer for renewal calls.</p><div class="ev">→ Internal tools · Case study 3</div></article>
-      <article class="card cap rv"><div class="ic">🔍</div><h3>Problem solving</h3><p>Root-caused ANRs, race conditions, timezone bugs and threading issues, and fixed each one at the right layer: app, API or database.</p><div class="ev">→ Debugging log</div></article>
+
+    <div class="feat-top">
+      <article class="card ft rv"><img src="assets/screens/live-tracking.webp" alt="Live tracking screen" loading="lazy" width="540" height="960"><div>
+        <h3>Live vehicle tracking</h3><p>Real-time map with lifecycle-aware polling that pauses in the background, plus live-location sharing.</p>
+        <div class="tags"><span class="tag k">Google Maps SDK</span><span class="tag k">MVVM</span><span class="tag g">repeatOnLifecycle</span></div></div></article>
+      <article class="card ft rv"><img src="assets/screens/engine-cutoff.webp" alt="Engine cut-off screen" loading="lazy" width="540" height="960"><div>
+        <h3>Remote engine cut-off</h3><p>Rebuilt in Compose. Sends the command, then shows live progress until the device confirms.</p>
+        <div class="tags"><span class="tag k">Jetpack Compose</span><span class="tag k">StateFlow</span><span class="tag g">Polling</span></div></div></article>
+      <article class="card ft rv"><img src="assets/screens/my-vehicles.webp" alt="Vehicle list screen" loading="lazy" width="540" height="960"><div>
+        <h3>Vehicle list &amp; licences</h3><p>All vehicles, profile editing and licence &amp; AMC screens moved to MVVM with a repository layer.</p>
+        <div class="tags"><span class="tag k">MVVM</span><span class="tag k">RecyclerView</span><span class="tag g">Repository</span></div></div></article>
+    </div>
+
+    <div class="feats">
+      <article class="card f rv"><h3>🩺 Guided GPS troubleshooting</h3><p>A step-by-step Compose flow that diagnoses a device that has stopped reporting, then gives a clear verdict.</p><div class="tags"><span class="tag k">Compose</span><span class="tag k">Hilt ViewModel</span><span class="tag g">Unit tests</span></div></article>
+      <article class="card f rv"><h3>📶 SIM management</h3><p>Data, domain and UI layers. An enum maps server states safely, and bottom sheets handle reactivation and SIM resend.</p><div class="tags"><span class="tag k">Clean Architecture</span><span class="tag k">Compose</span></div></article>
+      <article class="card f rv"><h3>🔗 Deep-link renewals</h3><p>Verified Android App Links open the renewal screen straight from a message, with no app chooser.</p><div class="tags"><span class="tag k">App Links</span><span class="tag k">MVVM</span></div></article>
+      <article class="card f rv"><h3>🗂️ Archive &amp; restore vehicles</h3><p>Compose screen driven by a UiState plus one-time events for messages and navigation.</p><div class="tags"><span class="tag k">Compose</span><span class="tag g">UiState + events</span></div></article>
+      <article class="card f rv"><h3>🔥 Streaks, rewards &amp; leaderboard</h3><p>Wallet history, daily login reward dialog, streak counter and a top-3 leaderboard.</p><div class="tags"><span class="tag k">MVVM</span><span class="tag g">Pagination</span></div></article>
+      <article class="card f rv"><h3>⬆️ In-app updates</h3><p>Flexible Play in-app updates checked only on the home screen, once per session, so users aren't interrupted.</p><div class="tags"><span class="tag k">Play Core</span><span class="tag k">Navigation</span></div></article>
+      <article class="card f rv"><h3>📷 Add vehicle by QR</h3><p>Extended the QR add-vehicle flow with the API call, licence dates and a live validity countdown.</p><div class="tags"><span class="tag k">CountDownTimer</span><span class="tag k">Retrofit</span></div></article>
+      <article class="card f rv"><h3>🚦 Traffic fine (challan) search</h3><p>Search and results screens built with MVVM.</p><div class="tags"><span class="tag k">MVVM</span><span class="tag k">Retrofit</span></div></article>
+      <article class="card f rv"><h3>🎁 Offers, installation booking, trip sharing</h3><p>Daily offers, free GPS installation booking and sharing trips with others.</p><div class="tags"><span class="tag k">Kotlin</span><span class="tag k">Intents</span></div></article>
     </div>
   </div>
 </section>
 
-<!-- ================= ARCHITECTURE ================= -->
+<!-- ARCHITECTURE -->
 <section id="architecture">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">System architecture</span>
-      <h2>How the TrackX platform fits together</h2>
-      <p class="lead">A simplified, high-level view. Android apps talk to a Node.js REST API backed by MongoDB. The API connects to third-party services and sends commands to the GPS devices in customers' vehicles.</p>
+      <span class="eyebrow">How I build Android apps</span>
+      <h2>Clean layers, lifecycle-aware, testable</h2>
+      <p class="lead">The structure I use for new and migrated screens in TrackX. Each layer has one job, so screens are easier to test, change and debug.</p>
     </div>
-    <div class="arch rv" role="img" aria-label="Simplified architecture: Android apps connect to a Node.js REST API, which reads and writes MongoDB and calls third-party services and GPS devices.">
-      <div class="col">
-        <h4>Clients</h4>
-        <div class="node mine"><div>Customer app<small>TrackX GPS · Kotlin/Java</small></div></div>
-        <div class="node mine"><div>Operations app<small>packing &amp; dispatch</small></div></div>
-        <div class="node mine"><div>Sales app<small>renewal calls</small></div></div>
+    <div class="arch-wrap">
+      <div class="card layers-d rv" role="img" aria-label="Android layers: UI, ViewModel, Repository, data sources, with Hilt injecting dependencies">
+        <div class="lay"><div><b>UI</b><small>what the user sees</small></div><div class="tags"><span class="tag k">Jetpack Compose</span><span class="tag">XML + ViewBinding</span><span class="tag">Navigation</span></div></div>
+        <div class="down">↑ state · events ↓</div>
+        <div class="lay"><div><b>ViewModel</b><small>screen state &amp; logic</small></div><div class="tags"><span class="tag k">StateFlow</span><span class="tag">LiveData</span><span class="tag g">viewModelScope</span><span class="tag">UiState</span></div></div>
+        <div class="down">↕</div>
+        <div class="lay"><div><b>Repository</b><small>single source of data</small></div><div class="tags"><span class="tag g">Coroutines</span><span class="tag">safeApiCall</span><span class="tag">Result wrapper</span></div></div>
+        <div class="down">↕</div>
+        <div class="lay"><div><b>Data sources</b><small>network &amp; local</small></div><div class="tags"><span class="tag b">Retrofit</span><span class="tag b">OkHttp</span><span class="tag b">Room</span><span class="tag b">Firebase</span></div></div>
+        <div class="di"><b>Hilt</b> injects the ViewModels, repositories and the network module into every layer.</div>
       </div>
-      <div class="link" aria-hidden="true"></div>
-      <div class="col">
-        <h4>Node.js REST API</h4>
-        <div class="node mine"><div>Renewals &amp; deep links</div></div>
-        <div class="node mine"><div>Wallet &amp; rewards</div></div>
-        <div class="node mine"><div>SIM lifecycle</div></div>
-        <div class="node mine"><div>Remote commands &amp; diagnostics</div></div>
-        <div class="node"><div>Auth, tracking, alerts</div></div>
-      </div>
-      <div class="link" aria-hidden="true"></div>
-      <div class="col">
-        <h4>MongoDB</h4>
-        <div class="node"><div>Accounts &amp; vehicles</div></div>
-        <div class="node mine"><div>Transaction ledger</div></div>
-        <div class="node mine"><div>Product catalogue</div></div>
-        <div class="node mine"><div>Lifecycle &amp; audit logs</div></div>
-      </div>
-      <div class="link" aria-hidden="true"></div>
-      <div class="col">
-        <h4>External</h4>
-        <div class="node"><div>Payment gateways<small>payments + webhooks</small></div></div>
-        <div class="node"><div>SIM connectivity provider<small>SIM control · SMS</small></div></div>
-        <div class="node"><div>GPS device<small>in the vehicle</small></div></div>
-        <div class="node"><div>Push &amp; messaging<small>notifications · reminders</small></div></div>
+      <div class="rv">
+        <div class="snip"><h4>Lifecycle-aware polling for live tracking</h4>
+<div class="code">lifecycleScope.<span class="k">launch</span> {
+    <span class="c">// runs only while the screen is visible</span>
+    repeatOnLifecycle(Lifecycle.State.<span class="h">STARTED</span>) {
+        <span class="k">while</span> (isActive) {
+            viewModel.refreshLocation()
+            delay(<span class="s">5_000</span>)
+        }
+    }
+}</div></div>
+        <div class="snip"><h4>One state object per screen</h4>
+<div class="code"><span class="k">sealed interface</span> UiState {
+    <span class="k">data object</span> Loading : UiState
+    <span class="k">data class</span> Success(<span class="k">val</span> items: List&lt;Vehicle&gt;) : UiState
+    <span class="k">data class</span> Error(<span class="k">val</span> message: String) : UiState
+}</div></div>
+        <div class="snip"><h4>Safe mapping of server values</h4>
+<div class="code"><span class="k">enum class</span> SimStatus { ACTIVE, IDLE, SUSPENDED, DISCONNECTED;
+    <span class="k">companion object</span> {
+        <span class="k">fun</span> from(raw: String?) =
+            entries.find { it.name.equals(raw, <span class="s">true</span>) } ?: <span class="h">DISCONNECTED</span>
+    }
+}</div></div>
+        <p class="note">Simplified examples of the patterns I use, not company code.</p>
       </div>
     </div>
-    <div class="legend"><span>Areas I designed or built</span></div>
-    <div class="jobs"><b>Background jobs (I wrote the logic; the server scheduler runs them):</b> daily SIM lifecycle run · renewal reminders · streak reminder notifications</div>
   </div>
 </section>
 
-<!-- ================= CASE STUDIES ================= -->
-<section id="cases" class="alt">
+<!-- DEEP DIVES -->
+<section id="deep-dives" class="alt">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">Case studies</span>
-      <h2>Four features, built end to end</h2>
-      <p class="lead">Each one follows the problem through the data model, the API, the Android screen and the decisions behind them. Described at a high level; no company code or internal details.</p>
+      <span class="eyebrow">Android deep dives</span>
+      <h2>How I solved real Android problems</h2>
+      <p class="lead">Four pieces of Android work, with the problem, what I built and why.</p>
     </div>
-    <nav class="case-tabs" aria-label="Case studies">
-      <a href="#cs-renewal">1 · Renewals</a>
-      <a href="#cs-sim">2 · SIM lifecycle</a>
-      <a href="#cs-engine">3 · Remote commands</a>
-      <a href="#cs-wallet">4 · Wallet &amp; rewards</a>
+    <nav class="case-tabs" aria-label="Deep dives">
+      <a href="#dd-troubleshoot">1 · Compose troubleshooting flow</a>
+      <a href="#dd-mvvm">2 · Moving to MVVM</a>
+      <a href="#dd-compose">3 · XML → Compose migration</a>
+      <a href="#dd-engine">4 · Reliable remote commands</a>
     </nav>
 
-    <!-- 1 -->
-    <article class="card case rv" id="cs-renewal">
+    <article class="card case rv" id="dd-troubleshoot">
       <div class="case-head">
-        <div><span class="eyebrow">Case study 1</span><h3>Bringing customers back to renew</h3><p class="sub">Deep-link renewals, a version-aware API and reminders</p></div>
-        <div class="layers"><span class="tag db">MongoDB</span><span class="tag api">API</span><span class="tag app">Android</span><span class="tag cron">Scheduled job</span></div>
+        <div><span class="eyebrow">Deep dive 1</span><h3>A guided troubleshooting flow in Jetpack Compose</h3><p class="sub">Turning support calls into a self-service diagnosis</p></div>
+        <div class="tags"><span class="tag k">Compose</span><span class="tag k">Hilt</span><span class="tag k">StateFlow</span><span class="tag g">Coroutines</span><span class="tag g">Unit tests</span></div>
       </div>
       <div class="case-grid">
         <div>
-          <div class="block"><h4>Problem</h4><p>Customers whose plan had expired had no quick way back into the right screen, and changing plan details meant shipping a new app release.</p></div>
+          <div class="block"><h4>Problem</h4><p>When a GPS device stopped reporting, customers called support, and support walked them through the same checks every time.</p></div>
           <div class="block"><h4>What I built</h4><ul>
-            <li><b>Data:</b> moved product and plan configuration out of code into MongoDB, so the catalogue can change without a release.</li>
-            <li><b>API:</b> a renewal endpoint that returns the customer's eligible vehicles and plans, and asks older app versions to update first.</li>
-            <li><b>Android:</b> a verified Android App Link opens the renewal screen straight from a message and shows the customer's expired vehicles and plans (MVVM: Activity, ViewModel, repository, Retrofit).</li>
-            <li><b>Job:</b> scheduled renewal reminders, one per customer covering all their vehicles.</li>
-          </ul></div>
-          <div class="block"><h4>Decisions</h4><ul>
-            <li><b>Configuration as data:</b> the business can update offers without waiting for an app release.</li>
-            <li><b>Version check in the API:</b> older app versions are asked to update first, so they never open a screen they can't handle.</li>
+            <li><b>Step-by-step diagnosis:</b> SIM, network, server connection, last location, battery and the device's own reply, ending in a clear verdict.</li>
+            <li><b>Questions mid-flow:</b> the ViewModel's coroutine suspends while a confirmation card waits for the user's answer, then continues.</li>
+            <li><b>Ignition test:</b> the user turns the ignition on and off while a live countdown polls for the result.</li>
+            <li><b>State:</b> a single UiState in a StateFlow drives the whole Compose screen.</li>
+            <li><b>Tests:</b> ViewModel unit tests cover the diagnosis steps.</li>
           </ul></div>
         </div>
         <div>
-          <ol class="flow" aria-label="Renewal flow">
-            <li>Reminder</li><li class="arr">→</li><li>Deep link</li><li class="arr">→</li><li>App opens renewal screen</li><li class="arr">→</li><li>Expired vehicles &amp; plans</li><li class="arr">→</li><li class="end">Customer renews</li>
+          <ol class="steps-h" aria-label="Diagnosis steps">
+            <li>SIM</li><li class="arr">→</li><li>Network</li><li class="arr">→</li><li>Server</li><li class="arr">→</li><li>Location</li><li class="arr">→</li><li>Battery</li><li class="arr">→</li><li>Device reply</li><li class="arr">→</li><li class="end">Verdict</li>
           </ol>
-          <div class="shot"><img src="assets/screens/my-vehicles.webp" alt="TrackX vehicle list showing plan days remaining" loading="lazy" width="540" height="960"></div>
+<div class="code"><span class="c">// simplified pattern</span>
+<span class="k">suspend fun</span> awaitConfirmation(q: Question): Boolean {
+    <span class="k">val</span> answer = CompletableDeferred&lt;Boolean&gt;()
+    _state.update { it.copy(prompt = q, onAnswer = answer::complete) }
+    <span class="k">return</span> answer.await()
+}</div>
         </div>
       </div>
     </article>
 
-    <!-- 2 -->
-    <article class="card case rv" id="cs-sim">
+    <article class="card case rv" id="dd-mvvm">
       <div class="case-head">
-        <div><span class="eyebrow">Case study 2</span><h3>Automating the SIM lifecycle</h3><p class="sub">A scheduled job, a state machine and an in-app recovery path</p></div>
-        <div class="layers"><span class="tag db">MongoDB</span><span class="tag api">API</span><span class="tag app">Android</span><span class="tag cron">Scheduled job</span></div>
+        <div><span class="eyebrow">Deep dive 2</span><h3>Moving core screens from Activities to MVVM</h3><p class="sub">Live tracking, vehicle list and licence screens</p></div>
+        <div class="tags"><span class="tag k">MVVM</span><span class="tag k">Repository</span><span class="tag g">repeatOnLifecycle</span><span class="tag">BaseActivity</span></div>
       </div>
       <div class="case-grid">
         <div>
-          <div class="block"><h4>Problem</h4><p>Every GPS device has a data SIM. Managing SIMs on expired accounts by hand didn't scale.</p></div>
+          <div class="block"><h4>Problem</h4><p>Network calls, polling and UI code lived together in large Activities. Polling kept running in the background, and code was hard to change safely.</p></div>
           <div class="block"><h4>What I built</h4><ul>
-            <li><b>Data:</b> a SIM status state machine on each vehicle, an event log for every transition, and an audit report for each daily run with success and failure counts.</li>
-            <li><b>Job:</b> a daily run that moves each SIM one step through its lifecycle based on its plan status.</li>
-            <li><b>API:</b> returns each vehicle's SIM status and the actions available to the customer. SIMs are restored automatically when the customer returns, without slowing down login.</li>
-            <li><b>Android:</b> a SIM management screen built with data, domain and UI layers. Unknown server states are mapped safely, and each state leads to the right recovery flow.</li>
+            <li><b>ViewModels and repositories</b> for live tracking, the vehicle list and licence &amp; AMC screens.</li>
+            <li><b>A shared network wrapper</b> that turns HTTP errors, timeouts and parse errors into clear user messages.</li>
+            <li><b>Lifecycle-aware polling:</b> starts when the screen is visible, stops in the background, and the previous job is cancelled so polling never runs twice.</li>
+            <li><b>Base classes</b> for common Activity and Fragment behaviour.</li>
           </ul></div>
-          <div class="block"><h4>Decisions</h4><ul>
-            <li><b>Safe to re-run:</b> each transition applies only if the SIM is still in the expected state, so repeated or overlapping runs can't corrupt data.</li>
-            <li><b>Rate-aware:</b> limited concurrency for external calls and bulk writes for database-only steps.</li>
+          <div class="block"><h4>Decision</h4><p>I rolled out the new screens step by step and could switch back to the old ones if needed, instead of one risky release.</p></div>
+        </div>
+        <div><div class="shot"><img src="assets/screens/live-tracking.webp" alt="Live tracking screen" loading="lazy" width="540" height="960"></div></div>
+      </div>
+    </article>
+
+    <article class="card case rv" id="dd-compose">
+      <div class="case-head">
+        <div><span class="eyebrow">Deep dive 3</span><h3>Migrating from XML to Jetpack Compose in phases</h3><p class="sub">Modernising a live app without a big-bang rewrite</p></div>
+        <div class="tags"><span class="tag k">Jetpack Compose</span><span class="tag k">Kotlin</span><span class="tag">Shared components</span></div>
+      </div>
+      <div class="case-grid">
+        <div>
+          <div class="block"><h4>What I did</h4><ul>
+            <li><b>Phase 1:</b> AI assistant, alerts, fuel expenses, support, licence &amp; AMC, more options and order history.</li>
+            <li><b>Phase 2:</b> SIM management, checkout screen UI, move vehicle, Turbo GPS, web loader and store.</li>
+            <li><b>Shared components</b> such as a reusable dropdown field, plus a formatting file per screen to keep composables simple.</li>
+            <li><b>Removed</b> the old RecyclerView adapters and XML layouts as each screen moved.</li>
+            <li><b>A migration tracker</b> so the team could see what was done and what was left.</li>
           </ul></div>
+          <div class="block"><h4>Also</h4><p>Finished porting the main dashboard from Java to Kotlin, together with a teammate.</p></div>
         </div>
         <div>
-          <div class="states" aria-label="SIM state machine">
-            <span class="st a">active</span><span class="arr">→</span>
-            <span class="st">idle</span><span class="arr">→</span>
-            <span class="st">suspended</span><span class="arr">→</span>
-            <span class="st d">disconnected</span>
-          </div>
-<div class="code"><span class="c">// Simplified pattern (not company code):
-// a transition applies only from the expected state</span>
-updateOne(
-  { <span class="k">id</span>, <span class="k">status</span>: <span class="s">"active"</span> },
-  { <span class="k">$set</span>: { <span class="k">status</span>: <span class="s">"idle"</span> } })</div>
-          <div class="out"><span>No manual SIM handling</span><span>Auditable daily runs</span><span>Self-service recovery in the app</span></div>
+<div class="code"><span class="c">// one reusable component, many screens</span>
+<span class="h">@Composable</span>
+<span class="k">fun</span> DropdownField(
+    label: String,
+    options: List&lt;String&gt;,
+    selected: String?,
+    onSelect: (String) -&gt; Unit,
+)</div>
         </div>
       </div>
     </article>
 
-    <!-- 3 -->
-    <article class="card case rv" id="cs-engine">
+    <article class="card case rv" id="dd-engine">
       <div class="case-head">
-        <div><span class="eyebrow">Case study 3</span><h3>Reliable remote commands to vehicles</h3><p class="sub">Engine cut-off status and guided GPS troubleshooting</p></div>
-        <div class="layers"><span class="tag db">MongoDB</span><span class="tag api">API</span><span class="tag app">Android · Compose</span></div>
+        <div><span class="eyebrow">Deep dive 4</span><h3>Showing the true result of a remote command</h3><p class="sub">Engine cut-off over SMS, from Compose screen to API</p></div>
+        <div class="tags"><span class="tag k">Compose</span><span class="tag k">ViewModel</span><span class="tag g">Polling</span><span class="tag b">API design</span></div>
       </div>
       <div class="case-grid">
         <div>
-          <div class="block"><h4>Problem</h4><p>Commands reach the GPS device over SMS, so replies can be slow. The app sometimes reported the wrong result for a remote engine cut-off, and customers needed a way to diagnose a device that had stopped reporting.</p></div>
-          <div class="block"><h4>Root cause</h4><p>The app waited on one long blocking request that could outlast its timeout. Device replies weren't tied to a specific command.</p></div>
+          <div class="block"><h4>Problem</h4><p>Engine cut-off commands reach the device by SMS, so replies can be slow. The app sometimes showed "failed" even when the command had worked.</p></div>
+          <div class="block"><h4>Root cause</h4><p>The app waited on one long request that could outlast its timeout, and replies weren't tied to a specific command.</p></div>
           <div class="block"><h4>What I built</h4><ul>
-            <li><b>API:</b> a non-blocking status endpoint that the app polls. If the result isn't known yet it returns <em>pending</em> with the current stage, never a false failure. The old endpoint stayed for older app versions.</li>
-            <li><b>Data:</b> each command's reference ID is stored so the reply matches the right command, plus a cooldown so retries don't flood the device.</li>
-            <li><b>Android:</b> a step-by-step Jetpack Compose troubleshooting flow that checks connectivity, location updates, power and the device's response, then gives a clear verdict. Covered by ViewModel unit tests.</li>
+            <li><b>Android:</b> a Compose screen that polls a status endpoint and shows each stage (checking, waiting, reconfiguring) until it's done.</li>
+            <li><b>API:</b> a non-blocking status endpoint that returns <em>pending</em> instead of a false failure. Each reply is matched to its command.</li>
+            <li><b>Compatibility:</b> the old endpoint kept working for users on older app versions.</li>
           </ul></div>
         </div>
-        <div>
-          <ol class="flow" aria-label="Remote command flow">
-            <li>App</li><li class="arr">→</li><li>API</li><li class="arr">→</li><li>SMS command</li><li class="arr">→</li><li>GPS device</li><li class="arr">→</li><li>Reply matched to command</li><li class="arr">→</li><li class="end">App shows real state</li>
-          </ol>
-          <div class="shot"><img src="assets/screens/engine-cutoff.webp" alt="TrackX remote engine cut-off screen" loading="lazy" width="540" height="960"></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 4 -->
-    <article class="card case rv" id="cs-wallet">
-      <div class="case-head">
-        <div><span class="eyebrow">Case study 4</span><h3>Wallet logic that holds up under concurrency</h3><p class="sub">Wallet, daily rewards, streaks and a leaderboard</p></div>
-        <div class="layers"><span class="tag db">MongoDB</span><span class="tag api">API</span><span class="tag app">Android</span></div>
-      </div>
-      <div class="case-grid">
-        <div>
-          <div class="block"><h4>What I built</h4><ul>
-            <li><b>Data:</b> a transaction ledger kept next to the account balance. The balance is quick to read; the ledger powers the history screen.</li>
-            <li><b>API:</b> streaks and rewards calculated at login; paginated, filterable transaction history; a leaderboard with the user's own rank.</li>
-            <li><b>Android:</b> wallet balance and history, streak, leaderboard and daily reward screens.</li>
-          </ul></div>
-          <div class="block"><h4>Problems I solved</h4><ul>
-            <li><b>Concurrent requests:</b> two requests at app start could both apply the same reward. I replaced read-modify-write with one atomic conditional update.</li>
-            <li><b>Time zones:</b> date checks in UTC broke streaks for users in India just after midnight. I switched to local-date logic and a single write.</li>
-          </ul></div>
-        </div>
-        <div>
-<div class="code"><span class="c">// Simplified pattern (not company code)
-// Before: read, change in code, save (two requests can both win)</span>
-const u = await users.findOne({ id })
-await users.updateOne({ id }, { <span class="k">$set</span>: { points: u.points + 5 } })
-
-<span class="c">// After: only the first request of the day matches</span>
-users.findOneAndUpdate(
-  { id, <span class="k">lastReward</span>: { <span class="k">$lt</span>: todayStart } },
-  { <span class="k">$inc</span>: { points: 5 }, <span class="k">$set</span>: { lastReward: now } })</div>
-          <div class="out"><span>No duplicate rewards</span><span>Correct local-time streaks</span><span>Paginated history</span></div>
-        </div>
+        <div><div class="shot"><img src="assets/screens/engine-cutoff.webp" alt="Engine cut-off screen" loading="lazy" width="540" height="960"></div></div>
       </div>
     </article>
   </div>
 </section>
 
-<!-- ================= MORE WORK ================= -->
-<section id="more">
+<!-- PERFORMANCE -->
+<section id="performance">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">More of my work</span>
-      <h2>Other features I built and shipped</h2>
-      <p class="lead">The case studies go deep on four features. These are the other features and improvements I delivered.</p>
-    </div>
-    <div class="more">
-      <article class="card rv"><h3>📱 Android features</h3><ul>
-        <li><b>Engine cut-off screen</b> rebuilt in Jetpack Compose with live status</li>
-        <li><b>Live tracking, vehicle list and licence screens</b> moved to MVVM</li>
-        <li><b>SIM management</b> with data, domain and UI layers</li>
-        <li><b>Archive and restore vehicles</b>, built in Compose</li>
-        <li><b>Traffic fine (challan) search</b> using MVVM</li>
-        <li><b>Daily offers</b> and <b>free GPS installation booking</b></li>
-        <li><b>Streaks, trip sharing</b> and a <b>daily login reward</b> dialog</li>
-        <li><b>Add vehicle by QR code:</b> licence dates and a live countdown</li>
-        <li><b>Play in-app updates</b> (flexible flow)</li>
-      </ul></article>
-      <article class="card rv"><h3>⚙️ Backend &amp; APIs</h3><ul>
-        <li><b>Legacy PHP APIs ported to Node.js</b>, and the app moved over to them</li>
-        <li><b>Login and splash APIs merged</b> into one faster call with parallel queries</li>
-        <li><b>Trip report analytics:</b> idle time, harsh braking and acceleration, overspeed and fuel cost</li>
-        <li><b>Add-vehicle-by-QR API</b> with duplicate checks and SIM activation</li>
-        <li><b>Archive and restore APIs</b> that keep live vehicle queries clean</li>
-        <li><b>Geofence creation API</b></li>
-        <li><b>Paginated wallet history</b> and a <b>streak leaderboard</b></li>
-        <li><b>Batched notification campaigns</b> with success and failure counts</li>
-      </ul></article>
-      <article class="card rv"><h3>🚀 Quality &amp; performance</h3><ul>
-        <li><b>XML to Jetpack Compose</b> migration, phases 1–2 (alerts, licence, order history, SIM, store and more)</li>
-        <li><b>Dashboard ported from Java to Kotlin</b>, together with a teammate</li>
-        <li><b>ANR fix</b> for map screens and a <b>faster cold start</b></li>
-        <li><b>Crash fixes</b> from crash reports: Android 13 API changes, background geocoding</li>
-        <li><b>Smaller APK:</b> compressed images and removed unused screens and resources</li>
-        <li><b>Live-tracking polling</b> made stable: one HTTP client, safe handling of server errors</li>
-      </ul></article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= DEBUGGING ================= -->
-<section id="debugging">
-  <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">Problem solving</span>
-      <h2>Tracing issues to the root cause</h2>
-      <p class="lead">The kinds of problems I investigate, and the layer where the real fix belonged.</p>
+      <span class="eyebrow">Performance &amp; stability</span>
+      <h2>ANRs, crashes and startup time</h2>
+      <p class="lead">Issues I traced from crash reports and profiling, and how I fixed them. Crash-driven fixes helped cut the crash rate by over 40%.</p>
     </div>
     <div class="bugs">
-      <article class="card bug rv"><div class="where"><span class="tag app">Android</span></div><h3>ANR on map screens</h3>
+      <article class="card bug rv"><h3>ANR on map screens</h3>
         <div class="row s"><b>Symptom</b><span>The app froze when opening map screens.</span></div>
-        <div class="row r"><b>Cause</b><span>Map SDK initialisation did disk work on the main thread.</span></div>
-        <div class="row f"><b>Fix</b><span>Initialise and pre-warm maps on a background thread, with a short bounded wait on the main thread.</span></div></article>
-      <article class="card bug rv"><div class="where"><span class="tag app">Android</span></div><h3>Slow cold start</h3>
+        <div class="row r"><b>Cause</b><span>Maps SDK initialisation did disk work on the main thread.</span></div>
+        <div class="row f"><b>Fix</b><span>Initialised and pre-warmed Maps on a background thread, with a short bounded wait on the main thread.</span></div></article>
+      <article class="card bug rv"><h3>Slow cold start</h3>
         <div class="row s"><b>Symptom</b><span>The app took too long to open.</span></div>
-        <div class="row r"><b>Cause</b><span>Heavy SDK setup ran synchronously when the app started.</span></div>
-        <div class="row f"><b>Fix</b><span>Moved the setup off the main thread and added shared image caching.</span></div></article>
-      <article class="card bug rv"><div class="where"><span class="tag api">API</span><span class="tag db">MongoDB</span></div><h3>Adding a vehicle failed</h3>
-        <div class="row s"><b>Symptom</b><span>New vehicles got an invalid or already-used ID.</span></div>
-        <div class="row r"><b>Cause</b><span>After a MongoDB driver upgrade, the ID counter's value was read from the wrong field of the result.</span></div>
-        <div class="row f"><b>Fix</b><span>Read the correct field, and check the ID is free before using it, with a retry.</span></div></article>
-      <article class="card bug rv"><div class="where"><span class="tag db">MongoDB</span><span class="tag api">API</span></div><h3>Race condition on rewards</h3>
-        <div class="row s"><b>Symptom</b><span>Concurrent requests could apply the same update twice.</span></div>
-        <div class="row r"><b>Cause</b><span>A read-modify-write race.</span></div>
-        <div class="row f"><b>Fix</b><span>A single atomic conditional update in MongoDB.</span></div></article>
-      <article class="card bug rv"><div class="where"><span class="tag app">Android</span></div><h3>Wrong live status</h3>
-        <div class="row s"><b>Symptom</b><span>Vehicle status didn't match whether it was moving.</span></div>
-        <div class="row r"><b>Cause</b><span>An inverted condition in the status logic.</span></div>
-        <div class="row f"><b>Fix</b><span>Corrected the rule using both speed and ignition.</span></div></article>
-      <article class="card bug rv"><div class="where"><span class="tag app">Android</span><span class="tag api">API</span></div><h3>Sign-up broke after migration</h3>
-        <div class="row s"><b>Symptom</b><span>Registration failed after moving to the new backend.</span></div>
-        <div class="row r"><b>Cause</b><span>Absolute Retrofit paths overrode the base URL's path.</span></div>
-        <div class="row f"><b>Fix</b><span>Switched to relative endpoint paths.</span></div></article>
+        <div class="row r"><b>Cause</b><span>Heavy SDK setup ran synchronously in <code>Application.onCreate</code>.</span></div>
+        <div class="row f"><b>Fix</b><span>Moved setup to a background dispatcher and added an app-wide image loader with memory and disk cache.</span></div></article>
+      <article class="card bug rv"><h3>Crash on Android 13</h3>
+        <div class="row s"><b>Symptom</b><span>A screen crashed on newer Android versions.</span></div>
+        <div class="row r"><b>Cause</b><span><code>getParcelableExtra</code> changed in API 33, and the data could be null.</span></div>
+        <div class="row f"><b>Fix</b><span>A version-aware call, and the screen closes safely when data is missing.</span></div></article>
+      <article class="card bug rv"><h3>UI freeze from geocoding</h3>
+        <div class="row s"><b>Symptom</b><span>Jank and crashes while showing addresses.</span></div>
+        <div class="row r"><b>Cause</b><span><code>Geocoder</code> ran on the UI thread.</span></div>
+        <div class="row f"><b>Fix</b><span>Ran it in the background and posted the result back to the main thread.</span></div></article>
+      <article class="card bug rv"><h3>Unstable live polling</h3>
+        <div class="row s"><b>Symptom</b><span>Live tracking misbehaved under load and server errors.</span></div>
+        <div class="row r"><b>Cause</b><span>A new HTTP client on every call, and error responses parsed as data.</span></div>
+        <div class="row f"><b>Fix</b><span>One shared OkHttp client, early return on failed responses, and a tuned interval.</span></div></article>
+      <article class="card bug rv"><h3>Smaller APK</h3>
+        <div class="row s"><b>Symptom</b><span>Large app size from heavy images and dead code.</span></div>
+        <div class="row r"><b>Cause</b><span>Uncompressed images, unused screens and resources.</span></div>
+        <div class="row f"><b>Fix</b><span>Recompressed images (one went from ~2 MB to 4 KB) and removed unused activities and drawables.</span></div></article>
     </div>
   </div>
 </section>
 
-<!-- ================= DECISIONS ================= -->
-<section id="decisions" class="alt">
+<!-- INTERNAL APPS -->
+<section id="tools" class="alt">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">Technical decisions</span>
-      <h2>Choices I drove, and why</h2>
-    </div>
-    <div class="adr">
-      <article class="card dec rv"><span class="n">01</span><div><h3>Move legacy PHP APIs to Node.js</h3><p>Ported legacy PHP endpoints to Node.js, then moved the Android client over one screen at a time.</p><p class="why">One backend to maintain, instead of features split across two stacks.</p></div></article>
-      <article class="card dec rv"><span class="n">02</span><div><h3>MVVM and a repository layer</h3><p>Moved key screens to ViewModels and repositories. Live updates follow the screen's lifecycle: they pause in the background and never run twice.</p><p class="why">Testable logic, fewer leaks and no wasted network calls.</p></div></article>
-      <article class="card dec rv"><span class="n">03</span><div><h3>XML to Jetpack Compose, in phases</h3><p>Migrated screens in batches, with shared UI components and a migration tracker.</p><p class="why">Modernise without a risky big-bang rewrite.</p></div></article>
-      <article class="card dec rv"><span class="n">04</span><div><h3>Keep APIs backward compatible</h3><p>New behaviour ships as new fields or endpoints while the old ones keep working.</p><p class="why">Customers on older app versions don't break.</p></div></article>
-      <article class="card dec rv"><span class="n">05</span><div><h3>Configuration as data</h3><p>Replaced hard-coded product configuration with data stored in MongoDB.</p><p class="why">The business can make changes without an app release.</p></div></article>
-      <article class="card dec rv"><span class="n">06</span><div><h3>Non-intrusive in-app updates</h3><p>Flexible Play in-app updates, checked only on the home screen and at most once per session.</p><p class="why">Users get updates without being interrupted mid-task.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= INTERNAL TOOLS ================= -->
-<section id="tools">
-  <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">Internal tools</span>
-      <h2>Built after watching my colleagues work</h2>
+      <span class="eyebrow">Internal Android apps</span>
+      <h2>Two apps I built after watching my colleagues work</h2>
       <p class="lead">I noticed where the operations and sales teams lost time to typing and copy-pasting, and built an Android app for each.</p>
     </div>
     <div class="tools">
       <article class="card tool rv">
-        <span class="tag app">Operations · Android · Kotlin</span>
+        <div class="tags"><span class="tag k">Kotlin</span><span class="tag k">Camera scanning</span><span class="tag k">Retrofit</span><span class="tag y">Operations team</span></div>
         <h3>TrackX Scanner</h3>
-        <p>Before every shipment, staff typed a long UID, a 15-digit IMEI and a SIM number by hand, then matched the device to the customer's order. One typo sent the wrong device to the wrong customer.</p>
+        <p>Before every shipment, staff typed a long UID, a 15-digit IMEI and a SIM number by hand. One typo sent the wrong device to the wrong customer.</p>
         <ol class="steps">
-          <li><span>1</span><div>Scan the device UID<small>QR code on the GPS unit</small></div></li>
-          <li><span>2</span><div>Scan the IMEI and SIM barcodes<small>duplicate UID, IMEI or SIM blocked</small></div></li>
-          <li><span>3</span><div>Scan the courier label<small>AWB barcode finds the customer's order</small></div></li>
-          <li><span>✓</span><div>Dispatched to the right customer<small>device linked to the order with tracking; returns handled too</small></div></li>
+          <li><span>1</span><div>Scan the device's UID QR code<small>no manual typing</small></div></li>
+          <li><span>2</span><div>Scan the IMEI and SIM barcodes<small>duplicates rejected by the server</small></div></li>
+          <li><span>3</span><div>Scan the courier label<small>links the device to the customer's order</small></div></li>
+          <li><span>✓</span><div>Packed, dispatched and tracked<small>returns handled in the same app</small></div></li>
         </ol>
       </article>
       <article class="card tool rv">
-        <span class="tag app">Sales · Android · Kotlin</span>
+        <div class="tags"><span class="tag k">Kotlin</span><span class="tag k">WebView bridge</span><span class="tag k">Foreground service</span><span class="tag y">Sales team</span></div>
         <h3>DroidDialer</h3>
-        <p>To chase GPS licence and AMC renewals, sales agents copied each number from the dashboard, dialled it, and typed up the customer's response separately.</p>
+        <p>Sales agents copied each number from the dashboard, dialled it, and typed up the outcome separately.</p>
         <ol class="steps">
-          <li><span>1</span><div>Renewal lead queue<small>uncalled leads first, with filters</small></div></li>
-          <li><span>2</span><div>One-tap calling<small>call state and duration captured automatically</small></div></li>
-          <li><span>3</span><div>Outcome in two taps<small>connected or not, plus remarks</small></div></li>
-          <li><span>✓</span><div>Synced to the CRM<small>with offline retry</small></div></li>
+          <li><span>1</span><div>Renewal lead list in a WebView<small>JavaScript ↔ Kotlin bridge</small></div></li>
+          <li><span>2</span><div>One-tap calling<small>ACTION_CALL with runtime permissions</small></div></li>
+          <li><span>3</span><div>Call state and duration captured<small>phone state listener + CallLog</small></div></li>
+          <li><span>✓</span><div>Outcome synced to the CRM<small>foreground service keeps it reliable</small></div></li>
         </ol>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= PRODUCT ================= -->
+<!-- BEYOND ANDROID -->
+<section id="beyond">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Beyond Android</span>
+      <h2>I understand the API behind the screen</h2>
+      <p class="lead">When a feature needed it, I also worked on the Node.js API and MongoDB data behind it. That makes me faster at integration and debugging on the Android side.</p>
+    </div>
+    <div class="flowline rv" aria-label="Request flow"><span>📱 Android app</span><i>→</i><span>⚙️ Node.js REST API</span><i>→</i><span>🗄️ MongoDB</span><i>→</i><span>🔌 SIM provider · GPS device · FCM</span></div>
+    <div class="beyond">
+      <article class="card by rv"><div class="tags"><span class="tag b">Node.js</span></div><h3>PHP → Node.js migration</h3><p>Ported legacy PHP endpoints to Node.js and moved the Android Retrofit services over screen by screen.</p></article>
+      <article class="card by rv"><div class="tags"><span class="tag g">MongoDB</span><span class="tag y">Daily job</span></div><h3>SIM lifecycle automation</h3><p>A daily job that moves inactive SIMs through a status state machine. Safe to re-run, with an audit report per run.</p></article>
+      <article class="card by rv"><div class="tags"><span class="tag g">MongoDB</span></div><h3>Race-condition fix</h3><p>Rewards could be applied twice by concurrent requests. Fixed with one atomic conditional update.</p></article>
+      <article class="card by rv"><div class="tags"><span class="tag b">API design</span></div><h3>APIs for my screens</h3><p>Login and splash merged into one faster call, paginated history, a leaderboard and trip report analytics.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
 <section id="product" class="alt">
   <div class="wrap">
     <div class="gal-head rv">
@@ -725,7 +653,7 @@ users.findOneAndUpdate(
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
+<!-- EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
     <div class="rv">
@@ -733,35 +661,35 @@ users.findOneAndUpdate(
       <h2>Where I've worked</h2>
     </div>
     <div class="xp">
-      <article class="card job rv">
+      <article class="card jobc rv">
         <div class="top"><div><h3>Android Developer</h3><div class="org">Ecross Technologies Pvt. Ltd. (TrackX) · Bengaluru</div></div><span class="when">Aug 2023 – Present</span></div>
         <ul>
-          <li>Core developer of TrackX GPS (50K+ installs, 4.2★): live tracking, remote engine cut-off, geofence and ignition alerts, renewals, SIM management, wallet and rewards.</li>
-          <li>Own features end to end: requirement analysis, MongoDB schema, Node.js API contract, Android UI, Play Store release and crash monitoring.</li>
-          <li>Built SIM lifecycle automation, deep-link renewals, wallet features and reliable remote-command status, end to end.</li>
-          <li>Migrated legacy PHP APIs to Node.js and moved screens to MVVM and Jetpack Compose in phases.</li>
-          <li>Cut the crash rate by over 40% through Crashlytics-driven fixes, including ANR and threading issues.</li>
+          <li>Core Android developer of TrackX GPS (50K+ installs, 4.2★): live tracking, remote engine cut-off, alerts, troubleshooting, SIM management and renewals.</li>
+          <li>Own features end to end: requirements, UI, ViewModel and repository, API integration, Play Store release and crash monitoring.</li>
+          <li>Moved key screens to MVVM and migrated screens from XML to Jetpack Compose in phases.</li>
+          <li>Fixed ANRs, slow cold start and crashes from crash reports, cutting the crash rate by over 40%.</li>
           <li>Built two internal Android apps: TrackX Scanner (operations) and DroidDialer (sales).</li>
+          <li>Worked on the Node.js and MongoDB APIs behind my features when needed.</li>
         </ul>
       </article>
       <article class="card skills rv">
-        <div><h4>Android</h4><div class="chips"><span>Kotlin</span><span>Java</span><span>MVVM</span><span>Clean Architecture</span><span>Hilt</span><span>Coroutines</span><span>Flow</span><span>Room</span><span>Jetpack Compose</span><span>Google Maps SDK</span><span>Firebase</span></div></div>
-        <div><h4>Backend &amp; data</h4><div class="chips"><span>Node.js</span><span>REST API design</span><span>MongoDB schema design</span><span>Scheduled jobs</span><span>Webhooks</span><span>PHP</span></div></div>
-        <div><h4>Integrations</h4><div class="chips"><span>IoT SIM APIs</span><span>Firebase Cloud Messaging</span><span>Messaging APIs</span></div></div>
-        <div><h4>Tools</h4><div class="chips"><span>Git</span><span>Gradle</span><span>Android Studio</span><span>Postman</span><span>Play Console</span><span>Crashlytics</span></div></div>
+        <div><h4>Languages</h4><div class="chips"><span>Kotlin</span><span>Java</span></div></div>
+        <div><h4>Android &amp; Jetpack</h4><div class="chips"><span>Jetpack Compose</span><span>MVVM</span><span>Clean Architecture</span><span>Hilt</span><span>Coroutines</span><span>Flow / StateFlow</span><span>LiveData</span><span>Room</span><span>Navigation</span><span>ViewBinding</span></div></div>
+        <div><h4>Libraries &amp; services</h4><div class="chips"><span>Retrofit</span><span>OkHttp</span><span>Google Maps SDK</span><span>Firebase (FCM, Crashlytics)</span><span>Play In-App Updates</span><span>Coil</span></div></div>
+        <div><h4>Also</h4><div class="chips"><span>Node.js</span><span>MongoDB</span><span>REST APIs</span><span>Git</span><span>Gradle</span><span>Play Console</span><span>Postman</span></div></div>
       </article>
     </div>
     <div class="card edu rv"><b>B.E., Sri Taralabalu Jagadguru Institute of Technology (VTU), 2021</b><span>English · Kannada · Hindi · Telugu</span></div>
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
+<!-- CONTACT -->
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="contact rv">
       <span class="eyebrow" style="color:#FFD978">Let's talk</span>
-      <h2>Looking for an Android developer who understands the whole system?</h2>
-      <p>I'm open to Android and mobile engineering roles in Bengaluru or remote.</p>
+      <h2>Looking for an Android developer?</h2>
+      <p>I'm open to Android developer roles in Bengaluru or remote.</p>
       <div class="cta">
         <a class="btn btn-primary" href="mailto:shashankmos26@gmail.com">✉ shashankmos26@gmail.com</a>
         <a class="btn btn-ghost" href="tel:+918884364795">☎ +91 88843 64795</a>
@@ -782,13 +710,13 @@ users.findOneAndUpdate(
   <ul class="facts">
     <li><b>Experience</b>3+ years · Ecross Technologies (TrackX) · Aug 2023 – present</li>
     <li><b>Location</b>Bengaluru, India · open to roles</li>
-    <li><b>Core stack</b>Kotlin, Java, MVVM, Clean Architecture, Hilt, Coroutines, Flow, Room, Google Maps SDK, Firebase · Node.js, MongoDB</li>
+    <li><b>Core stack</b>Kotlin, Java, Jetpack Compose, MVVM, Hilt, Coroutines, Flow, Room, Retrofit, Google Maps SDK, Firebase</li>
   </ul>
   <ul class="hl">
-    <li>Core developer of TrackX GPS: 50K+ installs, 4.2★ on Google Play</li>
-    <li>Owns features end to end: requirements, MongoDB schema, API contract, Android UI, release</li>
-    <li>Built SIM lifecycle automation, deep-link renewals and wallet features end to end</li>
-    <li>Root-caused ANRs, race conditions and threading issues; crash rate down 40%+</li>
+    <li>Core Android developer of TrackX GPS: 50K+ installs, 4.2★ on Google Play</li>
+    <li>Built live tracking, remote engine cut-off, guided troubleshooting, SIM management, deep-link renewals and in-app updates</li>
+    <li>Moved key screens to MVVM and migrated screens from XML to Jetpack Compose in phases</li>
+    <li>Fixed ANRs, slow cold start and crashes; crash rate down 40%+</li>
     <li>Built 2 internal Android apps: TrackX Scanner (dispatch) and DroidDialer (sales calls)</li>
   </ul>
   <div class="cta" style="margin:22px 0 0">
@@ -802,39 +730,23 @@ users.findOneAndUpdate(
 (() => {
   const root = document.documentElement;
   document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // Theme toggle
   document.getElementById('theme').addEventListener('click', () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
     root.dataset.theme = dark ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
   });
-
-  // Mobile menu
   const menu = document.getElementById('menu'), links = document.getElementById('links');
-  menu.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    menu.setAttribute('aria-expanded', open);
-  });
+  menu.addEventListener('click', () => { const open = links.classList.toggle('open'); menu.setAttribute('aria-expanded', open); });
   links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
-
-  // 60-second summary
   const dlg = document.getElementById('cutDlg');
   document.getElementById('cut').addEventListener('click', () => dlg.showModal());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
-  // Highlight the nav link of the section on screen
   const navLinks = [...links.querySelectorAll('a')];
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => s && spy.observe(s));
-
-  // Reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.08 });
+  navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 })();
 </script>
