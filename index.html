@@ -74,7 +74,8 @@ a{color:inherit;text-decoration:none}
 .pill:hover{border-color:var(--gold);color:var(--gold)}
 .pill.solid{background:var(--ink);color:#07070C;border-color:var(--ink)}
 .pill.solid:hover{background:var(--gold);border-color:var(--gold);color:#07070C}
-@media (max-width:520px){.hud .id span{display:none}.hud .pill:not(.solid){display:none}}
+@media (max-width:640px){.hud .id span{display:none}.hud .pill:not(.solid):not(.cut){display:none}}
+@media (max-width:380px){.hud .id{display:none}}
 
 /* chapter rail */
 .rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:84;display:grid;gap:12px}
@@ -297,6 +298,63 @@ footer{padding:30px 24px 40px;text-align:center;font-family:var(--mono);font-siz
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 
+/* scanner: courier label */
+.ship{width:84%;background:#fff;color:#0A0A12;border-radius:6px;padding:10px;display:grid;gap:3px;font-family:var(--mono);font-size:.6rem;text-align:left}
+.ship b{font-size:.55rem;letter-spacing:.14em}
+.ship .barcode{width:100%;height:30px;padding:3px 0;background:#fff}
+.ship small{font-size:.54rem;color:#444}
+
+/* the plot */
+.plot .stage{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:6vw;padding:0 7vw}
+.plot-copy{display:grid}
+.plot-copy article{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s}
+.plot-copy article.on{opacity:1;transform:none}
+.plot-copy h3{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,4.8vw,4.2rem);line-height:.95;margin:.25em 0 .35em}
+.plot-copy p{color:var(--muted);max-width:44ch;margin-bottom:16px}
+.journey{list-style:none;position:relative;display:grid;gap:20px;justify-self:center}
+.journey::before,.journey::after{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:var(--line)}
+.journey::after{bottom:auto;height:calc(var(--p,0) * (100% - 56px));background:linear-gradient(var(--violet),var(--gold))}
+.journey li{position:relative;z-index:1;display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .4s}
+.journey i{font-style:normal;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:var(--panel);border:1px solid var(--line);filter:grayscale(1);opacity:.45;transition:all .4s}
+.journey li.on{color:var(--ink)}
+.journey li.on i{filter:none;opacity:1;border-color:var(--gold)}
+.journey li.now i{background:rgba(245,196,81,.16);box-shadow:0 0 0 6px rgba(245,196,81,.1);transform:scale(1.08)}
+@media (max-width:900px){
+  .plot .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:12vh 20px 9vh;gap:5vh;align-content:start}
+  .journey{grid-row:1;grid-auto-flow:column;gap:4px;justify-self:stretch;justify-content:space-between}
+  .journey::before,.journey::after{left:22px;right:22px;top:22px;bottom:auto;width:auto;height:2px}
+  .journey::after{right:auto;width:calc(var(--p,0) * (100% - 44px))}
+  .journey li{flex-direction:column;gap:6px;font-size:.5rem;letter-spacing:.06em}
+  .journey i{width:44px;height:44px;font-size:1.1rem;border-radius:12px}
+  .plot-copy{grid-row:2}
+  .plot-copy h3{font-size:2.3rem}
+}
+html:not(.js) .plot-copy article{grid-area:auto;opacity:1;transform:none;margin-bottom:24px}
+
+/* director's commentary */
+.commentary{padding:16vh 24px 4vh;max-width:1200px;margin:0 auto}
+.process{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.process li{border-top:2px solid var(--line);padding-top:18px;position:relative}
+.process li::before{content:"";position:absolute;top:-2px;left:0;width:40%;height:2px;background:var(--gold)}
+.process span{font-family:var(--mono);font-size:.72rem;color:var(--gold);letter-spacing:.2em}
+.process h3{font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1;margin:.25em 0 .3em}
+.process p{color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.process{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.process{grid-template-columns:1fr}}
+
+/* recruiter's cut */
+.pill.cut{border-color:var(--gold);color:var(--gold);cursor:pointer}
+.pill.cut:hover{background:var(--gold);color:#07070C}
+dialog{margin:auto;max-width:640px;width:calc(100% - 32px);max-height:calc(100vh - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+dialog h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,2.8rem);line-height:1;margin:.25em 0 .6em}
+dialog .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.facts{list-style:none;display:grid;gap:10px;margin-bottom:18px;font-size:.92rem}
+.facts b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hl{padding-left:18px;display:grid;gap:6px;color:var(--muted);font-size:.93rem}
+.hl li::marker{color:var(--gold)}
+.cta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .grain,.scroll-cue i,.laser,.ring::before,.ring::after{animation:none!important}
@@ -318,16 +376,42 @@ footer{padding:30px 24px 40px;text-align:center;font-family:var(--mono);font-siz
 <header class="hud">
   <a class="id" href="#top"><b>SHASHANK M O</b><span> · ANDROID DEVELOPER</span></a>
   <nav aria-label="Quick links">
+    <button class="pill cut" id="cut" type="button">60-sec cut</button>
     <a class="pill" href="#contact">Contact</a>
     <a class="pill solid" href="Shashank_MO_Android_Developer_Resume.pdf" download>Resume ↓</a>
   </nav>
 </header>
 
+<dialog id="cutDlg" aria-labelledby="cutTitle">
+  <form method="dialog"><button class="x" aria-label="Close">✕</button></form>
+  <p class="kicker">The recruiter's cut · no trailer, just facts</p>
+  <h2 id="cutTitle">Shashank M O · Android Developer</h2>
+  <ul class="facts">
+    <li><b>Experience</b>3+ years · Ecross Technologies (TrackX) · Aug 2023 – present</li>
+    <li><b>Location</b>Bengaluru, India</li>
+    <li><b>Core stack</b>Kotlin, Java, MVVM, Clean Architecture, Jetpack, Hilt, Coroutines, Flow, Retrofit, Room, Google Maps SDK, Firebase</li>
+  </ul>
+  <ul class="hl">
+    <li>Core developer of TrackX GPS: 50K+ installs, 4.2★ on Google Play</li>
+    <li>Owns features end to end: requirements, UI, API integration, release and crash monitoring</li>
+    <li>Built in-app payments: checkout, wallet, licence and AMC renewal, UPI Autopay (Cashfree, Paytm)</li>
+    <li>Built 2 internal Android apps: TrackX Scanner (packing &amp; dispatch) and DroidDialer (sales renewal calls)</li>
+    <li>Cut the crash rate by over 40% with Crashlytics-driven fixes</li>
+  </ul>
+  <div class="cta-row">
+    <a class="pill solid" href="Shashank_MO_Android_Developer_Resume.pdf" download>Resume (PDF) ↓</a>
+    <a class="pill" href="mailto:shashankmos26@gmail.com">Email</a>
+    <a class="pill" href="https://www.linkedin.com/in/shashank-m-o-81487a21a" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</dialog>
+
 <nav class="rail" aria-label="Chapters">
   <a href="#top"><span>Opening</span><i></i></a>
   <a href="#act1"><span>The App</span><i></i></a>
+  <a href="#plot"><span>The Plot</span><i></i></a>
   <a href="#act2"><span>Behind the Scenes</span><i></i></a>
   <a href="#act3"><span>Engine Room</span><i></i></a>
+  <a href="#process"><span>Commentary</span><i></i></a>
   <a href="#story"><span>The Story</span><i></i></a>
   <a href="#credits"><span>Credits</span><i></i></a>
   <a href="#contact"><span>Now Showing</span><i></i></a>
@@ -395,33 +479,64 @@ footer{padding:30px 24px 40px;text-align:center;font-family:var(--mono);font-siz
   </div>
 </section>
 
-<!-- ================= ACT II · BEHIND THE SCENES ================= -->
-<div class="chapter-head wrap rv" id="act2" data-chapter>
+<!-- ================= ACT II · THE PLOT ================= -->
+<div class="chapter-head wrap rv" id="plot" data-chapter>
   <div class="num">II</div>
+  <h2>The Plot</h2>
+  <p>Follow one GPS device from checkout to renewal. I built Android software for every scene.</p>
+</div>
+
+<section class="scrolly plot" data-scrolly style="--steps:6" aria-label="One device's journey through my apps">
+  <div class="stage">
+    <div class="plot-copy">
+      <article data-i="0"><div class="sc">SCENE 1 · THE ORDER</div><h3>A customer buys a GPS device in the app.</h3><p>Store, single-page checkout and wallet, with Cashfree and Paytm payments.</p><span class="chip">TrackX app</span></article>
+      <article data-i="1"><div class="sc">SCENE 2 · PACKED &amp; SHIPPED</div><h3>Operations scans it and ships it.</h3><p>UID, IMEI, SIM and courier label scanned; the device is linked to that customer's order.</p><span class="chip">TrackX Scanner</span></article>
+      <article data-i="2"><div class="sc">SCENE 3 · ACTIVATION</div><h3>The customer scans a QR to add the vehicle.</h3><p>Activate a vehicle by QR code, with the device's SIM switched on behind the scenes.</p><span class="chip">TrackX app</span></article>
+      <article data-i="3"><div class="sc">SCENE 4 · ON THE ROAD</div><h3>Live tracking, alerts and engine cut-off.</h3><p>Google Maps live tracking, FCM alerts for ignition, overspeed and geofences, and remote immobilizer commands.</p><span class="chip">TrackX app</span></article>
+      <article data-i="4"><div class="sc">SCENE 5 · THE RENEWAL CALL</div><h3>The licence nears expiry. Sales calls.</h3><p>The lead is waiting in the queue: one tap to call, two taps to log what the customer said.</p><span class="chip">DroidDialer</span></article>
+      <article data-i="5"><div class="sc">SCENE 6 · RENEWED</div><h3>The customer renews in the app.</h3><p>Licence and AMC renewal, plan switching, UPI Autopay and deep-link renewals. The story starts again next year.</p><span class="chip">TrackX app</span></article>
+    </div>
+    <ol class="journey" aria-hidden="true">
+      <li data-upto="0"><i>🛒</i><span>Order</span></li>
+      <li data-upto="1"><i>📦</i><span>Dispatch</span></li>
+      <li data-upto="2"><i>📲</i><span>Activate</span></li>
+      <li data-upto="3"><i>🗺️</i><span>Track</span></li>
+      <li data-upto="4"><i>📞</i><span>Call</span></li>
+      <li data-upto="5"><i>🔁</i><span>Renew</span></li>
+    </ol>
+    <div class="scrub" aria-hidden="true"><span>THE PLOT</span><div class="track"></div><span>6 SCENES</span></div>
+  </div>
+</section>
+
+<!-- ================= ACT III · BEHIND THE SCENES ================= -->
+<div class="chapter-head wrap rv" id="act2" data-chapter>
+  <div class="num">III</div>
   <h2>Behind the Scenes</h2>
   <p>Nobody asked me to build these two apps. I watched my operations and sales colleagues fighting their tools, and built them something better.</p>
 </div>
 
-<section class="scrolly bts" data-scrolly style="--steps:4" aria-label="TrackX Scanner story">
+<section class="scrolly bts" data-scrolly style="--steps:5" aria-label="TrackX Scanner story">
   <div class="stage">
     <div class="story">
       <div class="label">Operations team · Android</div>
       <h3>TrackX Scanner</h3>
-      <p>To activate each GPS device, staff typed a long UID, a 15-digit IMEI and a SIM number by hand. That was slow, and a single typo broke the activation.</p>
+      <p>Before every shipment, staff typed a long UID, a 15-digit IMEI and a SIM number by hand, then matched the device to the right customer order. One typo, and the wrong device went to the wrong customer.</p>
       <ol class="beats">
         <li data-upto="0"><span class="n">01</span><div><b>Scan the device UID</b><span>QR code on the GPS unit</span></div></li>
         <li data-upto="1"><span class="n">02</span><div><b>Scan the IMEI</b><span>barcode, no more 15-digit typing</span></div></li>
-        <li data-upto="2"><span class="n">03</span><div><b>Scan the SIM card</b><span>barcode on the SIM</span></div></li>
-        <li data-upto="3"><span class="n">04</span><div><b>Device created and SIM activated</b><span>in one flow, through the backend's inventory and SIM APIs</span></div></li>
+        <li data-upto="2"><span class="n">03</span><div><b>Scan the SIM card</b><span>device packed; duplicate UID, IMEI or SIM is blocked</span></div></li>
+        <li data-upto="3"><span class="n">04</span><div><b>Scan the courier label</b><span>the AWB barcode finds the customer's order</span></div></li>
+        <li data-upto="4"><span class="n">05</span><div><b>Dispatched to the right customer</b><span>device linked to the order with tracking, ready to activate on arrival</span></div></li>
       </ol>
     </div>
     <div class="device" aria-hidden="true">
       <div class="top"><span>TRACKX SCANNER</span><span class="rec">● REC</span></div>
       <div class="screen">
-        <div class="view" data-i="0"><span class="cap">Step 1 · Device UID</span><div class="viewfinder"><div class="qr" id="qr"></div><div class="laser"></div></div><span class="val">UID · TX-••••••</span></div>
-        <div class="view" data-i="1"><span class="cap">Step 2 · IMEI</span><div class="viewfinder"><div class="barcode"></div><div class="laser"></div></div><span class="val">IMEI · 86•• •••• •••• •••</span></div>
-        <div class="view" data-i="2"><span class="cap">Step 3 · SIM card</span><div class="viewfinder"><div class="barcode sim"></div><div class="laser"></div></div><span class="val">ICCID · 8991 •••• ••••</span></div>
-        <div class="view" data-i="3"><div class="ok">✓</div><span class="val">Device activated</span><span class="cap">ready for installation</span></div>
+        <div class="view" data-i="0"><span class="cap">Pack · Device UID</span><div class="viewfinder"><div class="qr" id="qr"></div><div class="laser"></div></div><span class="val">UID · TX-••••••</span></div>
+        <div class="view" data-i="1"><span class="cap">Pack · IMEI</span><div class="viewfinder"><div class="barcode"></div><div class="laser"></div></div><span class="val">IMEI · 86•• •••• •••• •••</span></div>
+        <div class="view" data-i="2"><span class="cap">Pack · SIM card</span><div class="viewfinder"><div class="barcode sim"></div><div class="laser"></div></div><span class="val">ICCID · 8991 •••• ••••</span></div>
+        <div class="view" data-i="3"><span class="cap">Dispatch · Courier label</span><div class="viewfinder"><div class="ship"><b>SHIP TO</b><span>R. Kumar · Bengaluru</span><div class="barcode"></div><small>AWB 1427 •••• ••••</small></div><div class="laser"></div></div><span class="val">Order found</span></div>
+        <div class="view" data-i="4"><div class="ok">✓</div><span class="val">Packed → Dispatched</span><span class="cap">linked to the customer's order</span></div>
       </div>
     </div>
     <div class="scrub" aria-hidden="true"><span>SCANNER</span><div class="track"></div><span>OPS</span></div>
@@ -463,7 +578,7 @@ footer{padding:30px 24px 40px;text-align:center;font-family:var(--mono);font-siz
 
 <!-- ================= ACT III · ENGINE ROOM ================= -->
 <div class="chapter-head wrap rv" id="act3" data-chapter>
-  <div class="num">III</div>
+  <div class="num">IV</div>
   <h2>The Engine Room</h2>
   <p>The work you don't see on screen: architecture, integrations, stability and shipping.</p>
 </div>
@@ -485,17 +600,33 @@ footer{padding:30px 24px 40px;text-align:center;font-family:var(--mono);font-siz
   </div>
 </section>
 
+<!-- ================= DIRECTOR'S COMMENTARY ================= -->
+<section class="commentary" id="process" data-chapter>
+  <div class="chapter-head rv" style="padding:0 0 7vh">
+    <div class="num">V</div>
+    <h2>Director's Commentary</h2>
+    <p>How I take a feature from an idea to production, and stay with it after launch.</p>
+  </div>
+  <ol class="process">
+    <li class="rv"><span>01</span><h3>Observe</h3><p>Sit with the people who'll use it. Both internal apps started this way: watching the operations and sales teams work.</p></li>
+    <li class="rv"><span>02</span><h3>Plan</h3><p>Break the requirement into screens, API contracts and edge cases with the product and backend teams.</p></li>
+    <li class="rv"><span>03</span><h3>Build</h3><p>Kotlin and Java with MVVM and Clean Architecture, using Hilt, Coroutines, Flow, Retrofit and Room.</p></li>
+    <li class="rv"><span>04</span><h3>Ship</h3><p>Semantic versioning, debug, staging and prod build flavours, and staged rollouts on Google Play Console.</p></li>
+    <li class="rv"><span>05</span><h3>Monitor</h3><p>Watch Crashlytics and Play Vitals after every release and fix what breaks. Crash rate down by more than 40%.</p></li>
+  </ol>
+</section>
+
 <!-- ================= THE STORY ================= -->
 <section class="story-sec" id="story" data-chapter>
   <div class="chapter-head rv" style="padding:0">
-    <div class="num">IV</div>
+    <div class="num">VI</div>
     <h2>The Story So Far</h2>
   </div>
   <div class="tl" data-progress>
     <div class="ev rv"><div class="when">2021</div><h3>The origin</h3><p>Bachelor of Engineering, Sri Taralabalu Jagadguru Institute of Technology (VTU).</p></div>
     <div class="ev rv"><div class="when">Aug 2023</div><h3>Joins TrackX</h3><p>Android Developer at Ecross Technologies. First feature shipped: the remote engine immobilizer.</p></div>
     <div class="ev rv"><div class="when">2023 – 2025</div><h3>The rebuild</h3><p>Migrated the app from Java to Kotlin with MVVM and Clean Architecture. Built the wallet, store, checkout, licence and AMC renewals, streaks and the offer wheel. Shipped release after release to Google Play.</p></div>
-    <div class="ev rv"><div class="when">2025 – 2026</div><h3>End-to-end owner</h3><p>Owned payments, licence and AMC renewals and in-app updates from start to finish. Built TrackX Scanner and DroidDialer after watching the operations and sales teams work.</p></div>
+    <div class="ev rv"><div class="when">2025 – 2026</div><h3>End-to-end owner</h3><p>Owned payments, licence and AMC renewals and in-app updates from start to finish. Built TrackX Scanner (packing and dispatch) and DroidDialer (renewal calls) after watching the operations and sales teams work.</p></div>
     <div class="ev rv"><div class="when">Today</div><h3>50K+ installs and counting</h3><p>Still shipping, and ready for the next Android team.</p></div>
   </div>
 </section>
@@ -636,7 +767,7 @@ footer{padding:30px 24px 40px;text-align:center;font-family:var(--mono);font-siz
       if (el._step !== step) {
         el._step = step;
         el.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', +x.dataset.i === step));
-        el.querySelectorAll('[data-upto]').forEach(x => x.classList.toggle('on', +x.dataset.upto <= step));
+        el.querySelectorAll('[data-upto]').forEach(x => { x.classList.toggle('on', +x.dataset.upto <= step); x.classList.toggle('now', +x.dataset.upto === step); });
         const count = el.querySelector('.sc-count');
         if (count) count.textContent = String(step + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
       }
@@ -658,6 +789,11 @@ footer{padding:30px 24px 40px;text-align:center;font-family:var(--mono);font-siz
   addEventListener('resize', () => { sizeReel(); queue(); });
   addEventListener('load', () => { sizeReel(); queue(); });
   update();
+
+  // Recruiter's cut: the whole profile in one dialog, for people who skip trailers
+  const dlg = document.getElementById('cutDlg');
+  document.getElementById('cut').addEventListener('click', () => { endIntro(); dlg.showModal(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
