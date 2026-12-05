@@ -218,7 +218,8 @@ code{font-family:var(--mono);font-size:.84em}
 .tools>*{min-width:0}
 @media (max-width:860px){.tools{grid-template-columns:1fr}}
 .tool{padding:26px}
-.tool h3{font-size:1.3rem;margin:12px 0 6px}
+.tool h3{font-size:1.3rem;margin:12px 0 2px}
+.tool .sub{margin-bottom:16px;font-size:.92rem}
 .tool p{color:var(--muted);font-size:.94rem}
 .steps{list-style:none;display:grid;gap:8px;margin:18px 0 0}
 .steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;font-size:.9rem}
@@ -582,29 +583,44 @@ dialog .x{position:absolute;top:14px;right:14px}
     <div class="rv">
       <span class="eyebrow">Internal Android apps</span>
       <h2>Two apps I built after watching my colleagues work</h2>
-      <p class="lead">I noticed where the operations and sales teams lost time to typing and copy-pasting, and built an Android app for each.</p>
+      <p class="lead">Nobody asked for these apps. I watched how the operations and sales teams did their daily work, saw where they struggled, and built an Android app for each team.</p>
     </div>
     <div class="tools">
       <article class="card tool rv">
-        <div class="tags"><span class="tag k">Kotlin</span><span class="tag k">Camera scanning</span><span class="tag k">Retrofit</span><span class="tag y">Operations team</span></div>
+        <div class="tags"><span class="tag k">Kotlin</span><span class="tag k">QR &amp; barcode scanning</span><span class="tag k">Retrofit</span><span class="tag y">Operations team</span></div>
         <h3>TrackX Scanner</h3>
-        <p>Before every shipment, staff typed a long UID, a 15-digit IMEI and a SIM number by hand. One typo sent the wrong device to the wrong customer.</p>
+        <p class="sub" style="color:var(--muted)">Device packing and dispatch app</p>
+        <div class="block"><h4>What I observed</h4><p>Before shipping each GPS device, the operations team typed its long UID, its 15-digit IMEI and its SIM number by hand. Then they matched the device to the customer's order by reading the courier label. It was slow, and one wrong digit could send the wrong device to the wrong customer.</p></div>
+        <div class="block"><h4>What I built</h4><ul>
+          <li><b>Packing:</b> scan the device's UID QR code, IMEI barcode and SIM barcode to register the device. Duplicate or already-used numbers are rejected.</li>
+          <li><b>Dispatch:</b> scan the courier label to link the device to the right customer order, with its tracking details.</li>
+          <li><b>Returns:</b> update returned devices in the same app.</li>
+        </ul></div>
+        <div class="block"><h4>Why I built it</h4><p>Scanning removes typing mistakes and is much faster than entering numbers by hand. The team no longer has to cross-check devices against orders manually.</p></div>
+        <div class="block"><h4>Purpose</h4><p>Make sure every customer receives the correct device, already linked to their order, so they can activate it as soon as it arrives.</p></div>
         <ol class="steps">
-          <li><span>1</span><div>Scan the device's UID QR code<small>no manual typing</small></div></li>
-          <li><span>2</span><div>Scan the IMEI and SIM barcodes<small>duplicates rejected by the server</small></div></li>
-          <li><span>3</span><div>Scan the courier label<small>links the device to the customer's order</small></div></li>
-          <li><span>✓</span><div>Packed, dispatched and tracked<small>returns handled in the same app</small></div></li>
+          <li><span>1</span><div>Scan UID, IMEI and SIM<small>device registered as packed</small></div></li>
+          <li><span>2</span><div>Scan the courier label<small>device linked to the customer's order</small></div></li>
+          <li><span>✓</span><div>Shipped to the right customer<small>ready to activate on arrival</small></div></li>
         </ol>
       </article>
       <article class="card tool rv">
         <div class="tags"><span class="tag k">Kotlin</span><span class="tag k">WebView bridge</span><span class="tag k">Foreground service</span><span class="tag y">Sales team</span></div>
         <h3>DroidDialer</h3>
-        <p>Sales agents copied each number from the dashboard, dialled it, and typed up the outcome separately.</p>
+        <p class="sub" style="color:var(--muted)">Renewal calling app for the sales team</p>
+        <div class="block"><h4>What I observed</h4><p>The sales team calls customers to renew their GPS plan and AMC. For every customer they copied the number from the dashboard, dialled it on their phone, and later typed the result separately. Calls were slow to make, and results were often missed or recorded late.</p></div>
+        <div class="block"><h4>What I built</h4><ul>
+          <li><b>One app for the whole job:</b> the sales dashboard runs inside the app, connected to Android through a JavaScript ↔ Kotlin bridge.</li>
+          <li><b>One-tap calling:</b> tap a customer to call them directly.</li>
+          <li><b>Automatic call details:</b> the app detects when the call ends and reads its duration from the call log.</li>
+          <li><b>Quick outcome:</b> mark the result and add remarks in two taps. It syncs to the CRM and retries if the network is down.</li>
+        </ul></div>
+        <div class="block"><h4>Why I built it</h4><p>Agents should spend their time talking to customers, not copying numbers and filling in forms. Capturing call details automatically also makes the records accurate.</p></div>
+        <div class="block"><h4>Purpose</h4><p>Make more renewal calls in less time, record every call outcome, and give the team a clear view of which customers still need a follow-up.</p></div>
         <ol class="steps">
-          <li><span>1</span><div>Renewal lead list in a WebView<small>JavaScript ↔ Kotlin bridge</small></div></li>
-          <li><span>2</span><div>One-tap calling<small>ACTION_CALL with runtime permissions</small></div></li>
-          <li><span>3</span><div>Call state and duration captured<small>phone state listener + CallLog</small></div></li>
-          <li><span>✓</span><div>Outcome synced to the CRM<small>foreground service keeps it reliable</small></div></li>
+          <li><span>1</span><div>Pick a customer from the renewal list<small>inside the app</small></div></li>
+          <li><span>2</span><div>Tap to call<small>call state and duration captured</small></div></li>
+          <li><span>✓</span><div>Outcome saved to the CRM<small>in two taps, with offline retry</small></div></li>
         </ol>
       </article>
     </div>
