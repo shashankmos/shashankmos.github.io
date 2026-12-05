@@ -116,15 +116,53 @@ section{padding:72px 0}
 .proof div{border-left:2px solid var(--line);padding-left:12px}
 .proof b{display:block;font-size:1.35rem;font-weight:800}
 .proof span{font-size:.78rem;color:var(--muted)}
-.phone{width:min(250px,60vw);margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px var(--line)}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.phone{width:200px}}
+/* hero illustration (drawn in code, no app screenshots) */
+.art{position:relative;width:min(270px,70vw);margin:0 auto}
+.mock{position:relative;aspect-ratio:9/18.5;border-radius:34px;padding:9px;background:linear-gradient(160deg,#2A2A3C,#12121B);box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px var(--line)}
+.scr{position:relative;height:100%;border-radius:26px;overflow:hidden;background:var(--panel-2);display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:9px 16px 4px;font:600 .62rem var(--mono);color:var(--muted)}
+.sbar i{width:54px;height:14px;border-radius:9px;background:#0B0B12}
+.apptop{display:flex;align-items:center;gap:8px;padding:4px 14px 8px}
+.apptop b{font-size:.8rem}.apptop .live{margin-left:auto;font:700 .58rem var(--mono);color:var(--green);background:color-mix(in srgb,var(--green) 15%,transparent);padding:3px 7px;border-radius:99px}
+.apptop .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.map{flex:1;position:relative;margin:0 8px;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--brand) 7%,var(--panel))}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet{margin:8px;padding:10px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:var(--muted)}
+.sheet .row b{color:var(--ink);font-size:.78rem}
+.sheet .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.sheet .stats div{background:var(--panel-2);border-radius:9px;padding:5px 6px;font:600 .56rem var(--mono);color:var(--dim)}
+.sheet .stats b{display:block;font:700 .74rem var(--mono);color:var(--ink)}
+.chip{position:absolute;font:600 .68rem var(--mono);padding:6px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);white-space:nowrap;animation:float 6s ease-in-out infinite}
+.chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,var(--brand));margin-right:7px}
+.chip.c1{top:12%;left:-34%;--c:var(--brand)}
+.chip.c2{top:44%;right:-30%;--c:var(--green);animation-delay:-2s}
+.chip.c3{bottom:30%;left:-30%;--c:var(--gold);animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.art{width:220px;margin-top:24px}.chip.c1{left:-22%;top:-3%}.chip.c2{right:-22%}.chip.c3{left:-16%}}
+@media (max-width:420px){.chip{font-size:.6rem;padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){.chip,.apptop .live::before{animation:none}}
 
 /* featured work */
-.feat{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;padding:28px;margin-top:28px;align-items:center}
+.feat{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;padding:28px;margin-top:28px;align-items:start}
 .feat>*{min-width:0}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.shots figure{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.shots figcaption{font-size:.72rem;text-align:center;padding:6px;color:var(--muted);background:var(--panel-2)}
+/* architecture diagram + code card */
+.arch{display:grid;gap:14px}
+.layers{display:grid;gap:8px;position:relative}
+.layer{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);position:relative}
+.layer .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 .7rem var(--mono);color:#fff;background:var(--c)}
+.layer b{display:block;font-size:.9rem}.layer span{font:500 .7rem var(--mono);color:var(--muted)}
+.layer + .layer::before{content:"";position:absolute;left:30px;top:-9px;width:2px;height:9px;background:var(--line)}
+.layer.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;background:none;border:0}
+.layer.split>div{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line)}
+.code{border-radius:14px;background:#0E0E17;border:1px solid var(--line);overflow:hidden}
+.code .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid #22222F;font:500 .66rem var(--mono);color:#8A8AA0}
+.code .bar i{width:9px;height:9px;border-radius:50%;background:#3A3A4C}.code .bar i:first-child{background:#F26B6B}.code .bar i:nth-child(2){background:var(--gold)}.code .bar i:nth-child(3){background:var(--green)}
+.code .bar em{font-style:normal;margin-left:8px}
+.code pre{margin:0;padding:12px 14px;font:500 .72rem/1.6 var(--mono);color:#D6D5E6;overflow-x:auto}
+@media (max-width:420px){.code pre{font-size:.6rem;padding:10px 12px}}
+.code .k{color:#C792EA}.code .a{color:var(--gold)}.code .t{color:#82AAFF}.code .s{color:var(--green)}.code .c{color:#6B6B82}
 .feat h3{font-size:1.4rem}
 .role{color:var(--brand-2);font-weight:600;font-size:.9rem;margin:2px 0 14px}
 .feat ul{padding-left:18px;display:grid;gap:7px;color:var(--muted);font-size:.93rem;margin-bottom:16px}
@@ -223,7 +261,34 @@ footer{padding:26px 20px 40px;text-align:center;color:var(--dim);font-size:.78re
         <div><b>2</b><span>internal apps built</span></div>
       </div>
     </div>
-    <div class="phone"><img src="assets/screens/live-tracking.webp" alt="TrackX live tracking screen" width="540" height="960" fetchpriority="high"></div>
+    <div class="art" aria-hidden="true">
+      <div class="mock"><div class="scr">
+        <div class="sbar"><span>9:41</span><i></i><span>5G ▮▮</span></div>
+        <div class="apptop"><b>Live tracking</b><span class="live">LIVE</span></div>
+        <div class="map">
+          <svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3DD598"/><stop offset="1" stop-color="#8B7CF8"/></linearGradient></defs>
+            <g stroke="currentColor" opacity=".13" stroke-width="7" fill="none" style="color:var(--ink)">
+              <path d="M-10 60 H210"/><path d="M-10 150 H210"/><path d="M-10 225 H210"/>
+              <path d="M40 -10 V270"/><path d="M120 -10 V270"/><path d="M175 -10 V270"/>
+              <path d="M-10 250 L210 20" stroke-width="5"/>
+            </g>
+            <g fill="currentColor" opacity=".07" style="color:var(--brand)"><rect x="52" y="72" width="56" height="66" rx="6"/><rect x="132" y="162" width="32" height="52" rx="6"/><rect x="2" y="162" width="28" height="52" rx="6"/></g>
+            <path id="route" d="M40 235 V150 H120 V60 H175 V25" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="40" cy="235" r="6" fill="#3DD598"/><circle cx="175" cy="25" r="6" fill="#8B7CF8"/>
+            <g><circle r="12" fill="#8B7CF8" opacity=".25"/><circle r="7" fill="#fff"/><circle r="4.5" fill="#8B7CF8"/>
+              <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></g>
+          </svg>
+        </div>
+        <div class="sheet">
+          <div class="row"><b>My vehicle</b><span style="color:var(--green)">● Moving</span></div>
+          <div class="stats"><div><b>42</b>km/h</div><div><b>ON</b>ignition</div><div><b>5s</b>refresh</div></div>
+        </div>
+      </div></div>
+      <span class="chip c1">Jetpack Compose</span>
+      <span class="chip c2">StateFlow</span>
+      <span class="chip c3">Google Maps SDK</span>
+    </div>
   </div>
 </header>
 
@@ -233,10 +298,28 @@ footer{padding:26px 20px 40px;text-align:center;color:var(--dim);font-size:.78re
     <div class="rv"><span class="eyebrow">Featured work</span><h2>TrackX GPS</h2>
       <p class="lead">Vehicle-tracking app for Indian vehicle owners: live tracking, remote engine control, alerts and trip reports.</p></div>
     <article class="card feat rv">
-      <div class="shots">
-        <figure><img src="assets/screens/live-tracking.webp" alt="Live tracking" loading="lazy" width="540" height="960"><figcaption>Live tracking</figcaption></figure>
-        <figure><img src="assets/screens/engine-cutoff.webp" alt="Engine cut-off" loading="lazy" width="540" height="960"><figcaption>Engine cut-off</figcaption></figure>
-        <figure><img src="assets/screens/my-vehicles.webp" alt="Vehicle list" loading="lazy" width="540" height="960"><figcaption>Vehicle list</figcaption></figure>
+      <div class="arch" role="img" aria-label="How I structure Android features: Compose UI, ViewModel with StateFlow, Repository, then Retrofit API and Room database">
+        <div class="layers">
+          <div class="layer" style="--c:#8B7CF8"><div class="ic">UI</div><div><b>Jetpack Compose UI</b><span>collectAsStateWithLifecycle()</span></div></div>
+          <div class="layer" style="--c:#C26CF6"><div class="ic">VM</div><div><b>ViewModel · Hilt</b><span>StateFlow&lt;UiState&gt; · Coroutines</span></div></div>
+          <div class="layer" style="--c:#F2C14E"><div class="ic" style="color:#0B0B12">R</div><div><b>Repository</b><span>single source of truth</span></div></div>
+          <div class="layer split">
+            <div style="--c:#3DD598"><div class="ic" style="background:#3DD598;color:#0B0B12;width:30px;height:30px">API</div><div><b style="font-size:.85rem">Retrofit</b><span>OkHttp</span></div></div>
+            <div><div class="ic" style="background:#82AAFF;color:#0B0B12;width:30px;height:30px">DB</div><div><b style="font-size:.85rem">Room</b><span>local cache</span></div></div>
+          </div>
+        </div>
+        <div class="code" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><em>TrackingViewModel.kt · sample</em></div>
+<pre><span class="a">@HiltViewModel</span>
+<span class="k">class</span> <span class="t">TrackingViewModel</span> <span class="a">@Inject</span> <span class="k">constructor</span>(
+    <span class="k">private val</span> repo: <span class="t">VehicleRepository</span>
+) : <span class="t">ViewModel</span>() {
+    <span class="k">val</span> state = repo.<span class="t">liveLocation</span>()
+        .<span class="t">map</span>(::<span class="t">UiState</span>)
+        .<span class="t">stateIn</span>(viewModelScope,
+            <span class="t">WhileSubscribed</span>(<span class="s">5_000</span>), <span class="t">UiState</span>())
+}</pre>
+        </div>
       </div>
       <div>
         <h3>Core Android developer</h3>
@@ -388,12 +471,13 @@ footer{padding:26px 20px 40px;text-align:center;color:var(--dim);font-size:.78re
 </section>
 </main>
 
-<footer>© <span id="yr"></span> Shashank M O · TrackX screenshots © Ecross Technologies Pvt. Ltd., shown as examples of my work.</footer>
+<footer>© <span id="yr"></span> Shashank M O · TrackX is a product of Ecross Technologies Pvt. Ltd. Illustrations on this site are my own and do not show the real app.</footer>
 
 <script>
 (() => {
   const root = document.documentElement;
   document.getElementById('yr').textContent = new Date().getFullYear();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.map svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
   document.getElementById('theme').addEventListener('click', () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
     root.dataset.theme = dark ? 'light' : 'dark';
